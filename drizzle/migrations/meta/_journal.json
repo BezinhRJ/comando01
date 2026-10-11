@@ -22,6 +22,13 @@
       "when": 1791755148115,
       "tag": "0002_expand_mission_planning",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791757717857,
+      "tag": "0003_covers_and_plan_visibility",
+      "breakpoints": true
     }
   ]
 }

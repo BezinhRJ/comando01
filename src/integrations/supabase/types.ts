@@ -590,6 +590,27 @@ export type Database = {
           },
         ]
       }
+      simulation_covers: {
+        Row: {
+          cover_path: string
+          simulation_key: string
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          cover_path: string
+          simulation_key: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          cover_path?: string
+          simulation_key?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: []
+      }
       simulation_questions: {
         Row: {
           correct_option: string | null
