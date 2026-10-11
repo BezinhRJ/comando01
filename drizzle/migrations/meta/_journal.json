@@ -8,6 +8,13 @@
       "when": 1791738679451,
       "tag": "0000_create_comando01_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791738902265,
+      "tag": "0001_restrict_signup_trigger_function",
+      "breakpoints": true
     }
   ]
 }
