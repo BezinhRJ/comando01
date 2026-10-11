@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Shield, Target, Trophy, UserRound, Users, X } from "lucide-react";
+import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, Shield, Target, Trophy, UserRound, Users, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Brand, StatusCode } from "./brand";
@@ -14,6 +14,7 @@ const operations = [
   { to: "/grupos", label: "Grupos", icon: Users },
   { to: "/conquistas", label: "Conquistas", icon: Award },
   { to: "/perfil", label: "Perfil", icon: UserRound },
+  { to: "/gestao-planos", label: "Gestão de planos", icon: Settings },
 ] as const;
 
 export function AppShell({ title, code, children }: { title: string; code: string; children: ReactNode }) {

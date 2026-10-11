@@ -18,11 +18,14 @@ import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as AuthenticatedBaseRouteImport } from './routes/_authenticated/base'
+import { Route as AuthenticatedGestaoPlanosRouteImport } from './routes/_authenticated/gestao-planos'
 import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
 import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/intel'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
 import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
+import { Route as AuthenticatedPlanoDeMissaoIndexRouteImport } from './routes/_authenticated/plano-de-missao.index'
+import { Route as AuthenticatedPlanoDeMissaoIdRouteImport } from './routes/_authenticated/plano-de-missao.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -68,6 +71,12 @@ const AuthenticatedBaseRoute = AuthenticatedBaseRouteImport.update({
   path: '/base',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedGestaoPlanosRoute =
+  AuthenticatedGestaoPlanosRouteImport.update({
+    id: '/gestao-planos',
+    path: '/gestao-planos',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedGruposRoute = AuthenticatedGruposRouteImport.update({
   id: '/grupos',
   path: '/grupos',
@@ -94,6 +103,18 @@ const SimuladosIdRoute = SimuladosIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => SimuladosRoute,
 } as any)
+const AuthenticatedPlanoDeMissaoIndexRoute =
+  AuthenticatedPlanoDeMissaoIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedPlanoDeMissaoRoute,
+  } as any)
+const AuthenticatedPlanoDeMissaoIdRoute =
+  AuthenticatedPlanoDeMissaoIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedPlanoDeMissaoRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -104,11 +125,14 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/simulados': typeof SimuladosRouteWithChildren
   '/base': typeof AuthenticatedBaseRoute
+  '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
-  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
+  '/plano-de-missao/': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -119,11 +143,13 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/simulados': typeof SimuladosRouteWithChildren
   '/base': typeof AuthenticatedBaseRoute
+  '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
-  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
   '/simulados/$id': typeof SimuladosIdRoute
+  '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
+  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -136,11 +162,14 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/simulados': typeof SimuladosRouteWithChildren
   '/_authenticated/base': typeof AuthenticatedBaseRoute
+  '/_authenticated/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/_authenticated/grupos': typeof AuthenticatedGruposRoute
   '/_authenticated/intel': typeof AuthenticatedIntelRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
-  '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/_authenticated/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
+  '/_authenticated/plano-de-missao/': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -153,11 +182,14 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/simulados'
     | '/base'
+    | '/gestao-planos'
     | '/grupos'
     | '/intel'
     | '/perfil'
     | '/plano-de-missao'
     | '/simulados/$id'
+    | '/plano-de-missao/$id'
+    | '/plano-de-missao/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -168,11 +200,13 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/simulados'
     | '/base'
+    | '/gestao-planos'
     | '/grupos'
     | '/intel'
     | '/perfil'
-    | '/plano-de-missao'
     | '/simulados/$id'
+    | '/plano-de-missao/$id'
+    | '/plano-de-missao'
   id:
     | '__root__'
     | '/'
@@ -184,11 +218,14 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/simulados'
     | '/_authenticated/base'
+    | '/_authenticated/gestao-planos'
     | '/_authenticated/grupos'
     | '/_authenticated/intel'
     | '/_authenticated/perfil'
     | '/_authenticated/plano-de-missao'
     | '/simulados/$id'
+    | '/_authenticated/plano-de-missao/$id'
+    | '/_authenticated/plano-de-missao/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -267,6 +304,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBaseRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/gestao-planos': {
+      id: '/_authenticated/gestao-planos'
+      path: '/gestao-planos'
+      fullPath: '/gestao-planos'
+      preLoaderRoute: typeof AuthenticatedGestaoPlanosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/grupos': {
       id: '/_authenticated/grupos'
       path: '/grupos'
@@ -302,23 +346,55 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimuladosIdRouteImport
       parentRoute: typeof SimuladosRoute
     }
+    '/_authenticated/plano-de-missao/': {
+      id: '/_authenticated/plano-de-missao/'
+      path: '/'
+      fullPath: '/plano-de-missao/'
+      preLoaderRoute: typeof AuthenticatedPlanoDeMissaoIndexRouteImport
+      parentRoute: typeof AuthenticatedPlanoDeMissaoRoute
+    }
+    '/_authenticated/plano-de-missao/$id': {
+      id: '/_authenticated/plano-de-missao/$id'
+      path: '/$id'
+      fullPath: '/plano-de-missao/$id'
+      preLoaderRoute: typeof AuthenticatedPlanoDeMissaoIdRouteImport
+      parentRoute: typeof AuthenticatedPlanoDeMissaoRoute
+    }
   }
 }
 
+interface AuthenticatedPlanoDeMissaoRouteChildren {
+  AuthenticatedPlanoDeMissaoIdRoute: typeof AuthenticatedPlanoDeMissaoIdRoute
+  AuthenticatedPlanoDeMissaoIndexRoute: typeof AuthenticatedPlanoDeMissaoIndexRoute
+}
+
+const AuthenticatedPlanoDeMissaoRouteChildren: AuthenticatedPlanoDeMissaoRouteChildren =
+  {
+    AuthenticatedPlanoDeMissaoIdRoute: AuthenticatedPlanoDeMissaoIdRoute,
+    AuthenticatedPlanoDeMissaoIndexRoute: AuthenticatedPlanoDeMissaoIndexRoute,
+  }
+
+const AuthenticatedPlanoDeMissaoRouteWithChildren =
+  AuthenticatedPlanoDeMissaoRoute._addFileChildren(
+    AuthenticatedPlanoDeMissaoRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBaseRoute: typeof AuthenticatedBaseRoute
+  AuthenticatedGestaoPlanosRoute: typeof AuthenticatedGestaoPlanosRoute
   AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
   AuthenticatedIntelRoute: typeof AuthenticatedIntelRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
-  AuthenticatedPlanoDeMissaoRoute: typeof AuthenticatedPlanoDeMissaoRoute
+  AuthenticatedPlanoDeMissaoRoute: typeof AuthenticatedPlanoDeMissaoRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedBaseRoute: AuthenticatedBaseRoute,
+  AuthenticatedGestaoPlanosRoute: AuthenticatedGestaoPlanosRoute,
   AuthenticatedGruposRoute: AuthenticatedGruposRoute,
   AuthenticatedIntelRoute: AuthenticatedIntelRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
-  AuthenticatedPlanoDeMissaoRoute: AuthenticatedPlanoDeMissaoRoute,
+  AuthenticatedPlanoDeMissaoRoute: AuthenticatedPlanoDeMissaoRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =

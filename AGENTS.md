@@ -11,3 +11,5 @@
 
 - Keep public pages and authenticated operations separate; public discovery remains indexable while account data stays behind the managed auth gate.
 - Use small domain components and shared demo-data modules so database-backed data can replace fixtures without redesigning pages.
+- Keep mission-planning behavior in domain components and persist all student progress in owner-scoped Cloud tables, because the matrix, calendar, sessions, and performance share the same state.
+- Run privileged plan-management mutations through authenticated server functions with role checks, because hiding controls in the browser is not authorization.
