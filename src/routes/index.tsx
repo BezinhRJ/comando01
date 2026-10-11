@@ -20,11 +20,21 @@ const modules = [
 ] as const;
 
 function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
   return (
     <div className="bg-background text-foreground">
       <PublicHeader transparent />
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={hero} alt="Sala de equipamentos táticos em penumbra" width={1920} height={1088} className="absolute inset-0 size-full object-cover object-[70%_center]" />
+        <video ref={videoRef} src={heroVideo.url} poster={hero} autoPlay loop muted playsInline className="absolute inset-0 size-full object-cover object-[70%_center]" />
         <div className="absolute inset-0 bg-background/25" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
