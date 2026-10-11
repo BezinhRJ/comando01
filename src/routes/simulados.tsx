@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { toast } from "sonner";
+import { CoverButton } from "@/components/cover-button";
+import { supabase } from "@/integrations/supabase/client";
+import { coverUrls } from "@/lib/covers";
 import { DemoTag, DossierCard } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
 import { simulations } from "@/lib/demo-data";
@@ -15,6 +19,10 @@ const match = (f: F, s: (typeof simulations)[number]) =>
 
 function Page() {
   const [q, setQ] = useState(""); const [f, setF] = useState<F>("Todos");
+  const [covers, setCovers] = useState<Record<string, string>>({}); const [isStaff, setIsStaff] = useState(false);
+  const loadCovers = async () => { const { data } = await supabase.from("simulation_covers").select("simulation_key,cover_path"); const urls = await coverUrls((data ?? []).map((r) => r.cover_path)); setCovers(Object.fromEntries((data ?? []).map((r) => [r.simulation_key, urls[r.cover_path] ?? ""]))); };
+  useEffect(() => { void loadCovers(); void supabase.auth.getUser().then(async ({ data }) => { if (!data.user) return; const { data: roles } = await supabase.from("user_roles").select("role").eq("user_id", data.user.id); setIsStaff((roles ?? []).some((r) => r.role === "admin" || r.role === "moderator")); }); }, []);
+  const saveCover = async (key: string, path: string) => { const { error } = await supabase.from("simulation_covers").upsert({ simulation_key: key, cover_path: path, updated_at: new Date().toISOString() }); if (error) toast.error(error.message); else await loadCovers(); };
   const items = useMemo(() => simulations.filter((s) => match(f, s) && `${s.title} ${s.institution} ${s.career} ${s.code}`.toLowerCase().includes(q.toLowerCase())), [q, f]);
   return (
     <>
@@ -31,7 +39,7 @@ function Page() {
           <label className="relative block lg:w-80"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-subtle" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="PESQUISAR OPERAÇÃO" className="h-10 w-full border border-border bg-card pl-10 pr-3 font-mono text-xs uppercase tracking-wider outline-none placeholder:text-subtle focus:border-primary" /></label>
         </div>
         <p className="mt-6 label-ops">{items.length} operações localizadas</p>
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((s) => <DossierCard key={s.id} item={s} />)}</div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map((s) => <DossierCard key={s.id} item={s} coverUrl={covers[s.id]} action={isStaff ? <CoverButton folder={`simulations/${s.id}`} onUploaded={(path) => saveCover(s.id, path)} /> : undefined} />)}</div>
         {!items.length && <div className="mt-4 border border-dashed border-border p-12 text-center font-mono text-xs uppercase tracking-widest text-subtle">Nenhuma operação neste filtro.</div>}
       </main>
     </>
