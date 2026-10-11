@@ -1,8 +1,0 @@
-import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Clock3, FileCheck2 } from "lucide-react";
-import { Badge } from "./ui/badge";
-import { Button } from "./ui/button";
-
-export function SimulationCard({ item }: { item: { id: string; code: string; title: string; institution: string; career: string; board: string; questions: number; minutes: number; phase: string; free: boolean } }) {
-  return <article className="group border border-border bg-card p-5 transition-colors hover:border-primary/60"><div className="flex items-start justify-between"><span className="font-mono text-[10px] tracking-widest text-primary">// {item.code}</span>{item.free && <Badge variant="outline" className="border-success/50 text-success">LIVRE</Badge>}</div><div className="mt-8 text-[10px] font-bold uppercase text-muted-foreground">{item.institution} · {item.career}</div><h3 className="mt-2 min-h-14 font-display text-2xl font-bold uppercase leading-tight">{item.title}</h3><div className="my-5 grid grid-cols-3 border-y border-border py-4 text-xs text-muted-foreground"><span><FileCheck2 className="mb-1 size-4" />{item.questions} itens</span><span><Clock3 className="mb-1 size-4" />{item.minutes} min</span><span><b className="block text-foreground">{item.board}</b>{item.phase}</span></div><Button variant="tactical" className="w-full" asChild><Link to="/simulados/$id" params={{ id: item.id }}>Abrir dossiê <ArrowUpRight /></Link></Button></article>;
-}

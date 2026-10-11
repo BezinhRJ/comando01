@@ -1,8 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Search, Users } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-export const Route=createFileRoute("/_authenticated/grupos")({head:()=>({meta:[{title:"Grupos de estudo — COMANDO 01"},{name:"description",content:"Encontre e acompanhe grupos de preparação."},{property:"og:title",content:"Grupos — COMANDO 01"},{property:"og:description",content:"Preparação coletiva com foco individual."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
-const groups=[{name:"Operação Federal 2026",members:128,focus:"PF · Agente"},{name:"Linha de Frente PRF",members:94,focus:"PRF · Policial Rodoviário"},{name:"Núcleo Investigação",members:67,focus:"PC · Investigador"}];
-function Page(){return <AppShell title="Grupos" code="EQUIPES // 003"><div className="flex flex-col justify-between gap-5 sm:flex-row"><div><h2 className="font-display text-4xl font-bold uppercase">Preparação coletiva.<br/>Desempenho individual.</h2><p className="mt-3 text-sm text-muted-foreground">Encontre operadores com o mesmo objetivo. Competição entre grupos não está ativa nesta versão.</p></div><div className="relative self-start"><Search className="absolute left-3 top-3 size-4 text-muted-foreground"/><Input className="w-72 pl-10" placeholder="Buscar grupo"/></div></div><div className="mt-10 grid gap-4 md:grid-cols-3">{groups.map((g,i)=><article key={g.name} className="border border-border bg-card p-6"><span className="font-mono text-[10px] text-primary">GRP-00{i+1}</span><Users className="mt-9 size-7 text-muted-foreground"/><h3 className="mt-5 font-display text-2xl font-bold uppercase">{g.name}</h3><p className="mt-2 text-xs text-muted-foreground">{g.focus}</p><div className="my-6 border-y border-border py-3 text-xs">{g.members} integrantes</div><Button variant="outline" className="w-full">Solicitar entrada</Button></article>)}</div></AppShell>}
+import { DemoTag, MetricStrip, Panel, RankingTable } from "@/components/ops";
+import { group, ranking } from "@/lib/demo-data";
+
+export const Route = createFileRoute("/_authenticated/grupos")({ head: () => ({ meta: [{ title: "Grupos — COMANDO 01" }, { name: "description", content: "Acompanhe seu grupo de preparação e o ranking interno." }, { property: "og:title", content: "Grupos — COMANDO 01" }, { property: "og:description", content: "Preparação coletiva com foco individual." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Page });
+
+function Page() {
+  return (
+    <AppShell title="Grupos" code="C01 // GRP">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4"><div><span className="label-ops">{group.code}</span><h2 className="mt-2 font-display text-5xl font-black uppercase">{group.name}</h2></div><DemoTag /></div>
+      <MetricStrip items={[{ label: "Membros", value: String(group.members) }, { label: "Sua posição", value: `#${group.myPosition}` }, { label: "Aproveitamento médio", value: `${group.avgAccuracy}%` }, { label: "Operações concluídas", value: String(group.ops) }]} />
+      <Panel code="RANK // INTERNO" title="Ranking interno" className="mt-5"><RankingTable rows={ranking} /></Panel>
+    </AppShell>
+  );
+}

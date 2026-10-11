@@ -1,7 +1,29 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Award, LockKeyhole } from "lucide-react";
+import { DemoTag, MedalPatch } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
-import { SectionHeading } from "@/components/section-heading";
 import { medals } from "@/lib/demo-data";
-export const Route=createFileRoute("/conquistas")({head:()=>({meta:[{title:"Conquistas — COMANDO 01"},{name:"description",content:"Medalhas de honra por marcos reais de preparação."},{property:"og:title",content:"Conquistas — COMANDO 01"},{property:"og:description",content:"Reconhecimento por disciplina, precisão e constância."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
-function Page(){return <><PublicHeader/><main className="mx-auto min-h-screen max-w-[1200px] px-5 pb-20 pt-32"><SectionHeading code="HONRA // MÉRITO" title="Conquistas" copy="Marcos visuais da sua preparação. Os critérios abaixo são iniciais e serão refinados antes da versão definitiva."/><div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{medals.map((m,i)=><article key={m.code} className={`border p-6 ${m.unlocked?"border-primary/40 bg-primary/5":"border-border bg-card opacity-65"}`}><div className="flex justify-between"><span className="font-mono text-[10px] text-primary">{m.code}</span>{m.unlocked?<Award className="size-5 text-primary"/>:<LockKeyhole className="size-4 text-muted-foreground"/>}</div><div className={`mx-auto my-9 grid size-24 rotate-45 place-items-center border-2 ${m.unlocked?"border-primary":"border-border"}`}><span className="-rotate-45 font-display text-4xl font-bold">0{i+1}</span></div><h2 className="font-display text-2xl font-bold uppercase">{m.name}</h2><p className="mt-2 text-sm text-muted-foreground">{m.description}</p></article>)}</div></main></>}
+import { cn } from "@/lib/utils";
+
+export const Route = createFileRoute("/conquistas")({ head: () => ({ meta: [{ title: "Honrarias — COMANDO 01" }, { name: "description", content: "Insígnias por disciplina, constância, precisão e resistência na preparação." }, { property: "og:title", content: "Honrarias — COMANDO 01" }, { property: "og:description", content: "Reconhecimento por marcos reais de preparação." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Page });
+
+function Page() {
+  const got = medals.filter((m) => m.unlocked).length;
+  return (
+    <>
+      <PublicHeader />
+      <main className="mx-auto min-h-screen max-w-[1300px] px-5 pb-20 pt-28 lg:px-10">
+        <div className="flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8"><div><span className="label-ops">C01 // HON</span><h1 className="mt-2 font-display text-5xl font-black uppercase sm:text-6xl">Honrarias</h1><p className="mt-2 text-sm text-muted-foreground">{got} de {medals.length} insígnias conquistadas. Critérios iniciais, ajustáveis.</p></div><DemoTag /></div>
+        <div className="mt-10 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+          {medals.map((m) => (
+            <article key={m.code} className={cn("ops-panel border-0 border-b border-r p-6", !m.unlocked && "opacity-60")}>
+              <div className="flex justify-between"><span className="label-ops">{m.code}</span><span className={cn("font-mono text-[10px] uppercase tracking-widest", m.unlocked ? "text-success" : "text-subtle")}>{m.unlocked ? "Conquistada" : "Bloqueada"}</span></div>
+              <div className="my-10"><MedalPatch name={m.name} unlocked={m.unlocked} shape={m.shape} /></div>
+              <h2 className="font-display text-2xl font-extrabold uppercase">{m.name}</h2>
+              <p className="mt-2 text-xs leading-5 text-muted-foreground">{m.description}</p>
+            </article>
+          ))}
+        </div>
+      </main>
+    </>
+  );
+}
