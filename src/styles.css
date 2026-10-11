@@ -20,7 +20,8 @@
 
 @theme inline {
   --font-display: "Barlow Condensed", sans-serif;
-  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --color-subtle: var(--subtle);
   --font-mono: "IBM Plex Mono", monospace;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -68,41 +69,43 @@
 }
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(0.125 0.004 80);
-  --foreground: oklch(0.93 0.012 82);
-  --card: oklch(0.17 0.005 80);
-  --card-foreground: oklch(0.93 0.012 82);
-  --popover: oklch(0.17 0.005 80);
-  --popover-foreground: oklch(0.93 0.012 82);
-  --primary: oklch(0.47 0.15 28);
-  --primary-foreground: oklch(0.97 0.01 82);
-  --secondary: oklch(0.24 0.008 80);
-  --secondary-foreground: oklch(0.93 0.012 82);
-  --muted: oklch(0.21 0.005 80);
-  --muted-foreground: oklch(0.67 0.012 80);
-  --accent: oklch(0.23 0.012 50);
-  --accent-foreground: oklch(0.93 0.012 82);
-  --destructive: oklch(0.54 0.19 26);
-  --destructive-foreground: oklch(0.97 0.01 82);
-  --border: oklch(0.31 0.008 75);
-  --input: oklch(0.31 0.008 75);
-  --ring: oklch(0.53 0.15 28);
-  --success: oklch(0.69 0.12 150);
-  --warning: oklch(0.76 0.13 78);
-  --overlay: oklch(0.05 0 0 / 75%);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.105 0.004 80);
-  --sidebar-foreground: oklch(0.93 0.012 82);
+  --radius: 0.125rem;
+  --background: oklch(0.085 0.003 170);
+  --foreground: oklch(0.915 0.006 155);
+  --card: oklch(0.135 0.004 160);
+  --card-foreground: oklch(0.915 0.006 155);
+  --popover: oklch(0.135 0.004 160);
+  --popover-foreground: oklch(0.915 0.006 155);
+  --primary: oklch(0.5 0.19 26);
+  --primary-foreground: oklch(0.96 0.005 155);
+  --secondary: oklch(0.11 0.004 160);
+  --secondary-foreground: oklch(0.915 0.006 155);
+  --muted: oklch(0.11 0.004 160);
+  --muted-foreground: oklch(0.65 0.015 155);
+  --subtle: oklch(0.46 0.015 155);
+  --accent: oklch(0.17 0.005 160);
+  --accent-foreground: oklch(0.915 0.006 155);
+  --destructive: oklch(0.55 0.2 26);
+  --destructive-foreground: oklch(0.96 0.005 155);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.5 0.19 26);
+  --success: oklch(0.79 0.16 152);
+  --warning: oklch(0.76 0.12 78);
+  --overlay: oklch(0.04 0 0 / 80%);
+  --metal: linear-gradient(145deg, oklch(0.78 0.01 155), oklch(0.42 0.01 155) 55%, oklch(0.7 0.01 155));
+  --chart-1: oklch(0.915 0.006 155);
+  --chart-2: oklch(0.5 0.19 26);
+  --chart-3: oklch(0.79 0.16 152);
+  --chart-4: oklch(0.65 0.015 155);
+  --chart-5: oklch(0.46 0.015 155);
+  --sidebar: oklch(0.11 0.004 160);
+  --sidebar-foreground: oklch(0.915 0.006 155);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: oklch(0.2 0.008 60);
-  --sidebar-accent-foreground: oklch(0.93 0.012 82);
-  --sidebar-border: oklch(0.27 0.008 75);
+  --sidebar-accent: oklch(0.17 0.005 160);
+  --sidebar-accent-foreground: oklch(0.915 0.006 155);
+  --sidebar-border: oklch(1 0 0 / 8%);
   --sidebar-ring: var(--ring);
 }
 
@@ -159,4 +162,32 @@
 @utility tactical-grid {
   background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
   background-size: 64px 64px;
+}
+
+@layer base {
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: 100; pointer-events: none; opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3 { text-wrap: balance; }
+}
+
+@utility topo {
+  background-image: repeating-radial-gradient(circle at 70% 30%, transparent 0 22px, var(--border) 22px 23px);
+}
+
+@utility metal {
+  background-image: var(--metal);
+}
+
+@utility ops-panel {
+  position: relative; border: 1px solid var(--border); background: var(--card);
+  transition: background-color 200ms ease, border-color 200ms ease;
+  &::after { content: ""; position: absolute; left: 0; top: 0; height: 1px; width: 0; background: var(--primary); transition: width 300ms ease; }
+  &:hover { background: var(--accent); }
+  &:hover::after { width: 100%; }
+}
+
+@utility label-ops {
+  font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--subtle);
 }

@@ -12,7 +12,7 @@ const operations = [
   { to: "/intel", label: "Intel", icon: BookOpenCheck },
   { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/grupos", label: "Grupos", icon: Users },
-  { to: "/conquistas", label: "Conquistas", icon: Award },
+  { to: "/conquistas", label: "Honrarias", icon: Award },
   { to: "/perfil", label: "Perfil", icon: UserRound },
   { to: "/gestao-planos", label: "Gestão de planos", icon: Settings },
 ] as const;
@@ -32,7 +32,7 @@ export function AppShell({ title, code, children }: { title: string; code: strin
         <Button variant="ghost" className="absolute bottom-5 left-5 right-5 justify-start text-muted-foreground" onClick={signOut}><LogOut />Encerrar sessão</Button>
       </aside>
       <div className="lg:pl-68">
-        <header className="sticky top-0 z-40 flex h-18 items-center border-b border-border bg-background/90 px-5 backdrop-blur-lg lg:px-8"><Button variant="ghost" size="icon" className="mr-3 lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menu"><Menu /></Button><div><StatusCode>{code}</StatusCode><h1 className="font-display text-xl font-bold uppercase text-foreground">{title}</h1></div><div className="ml-auto flex items-center gap-3"><span className="hidden text-right text-xs text-muted-foreground sm:block">Nível operacional<br/><b className="text-foreground">Em formação</b></span><span className="grid size-9 place-items-center border border-border bg-muted font-mono text-xs">OP</span></div></header>
+        <header className="sticky top-0 z-40 flex h-18 items-center border-b border-border bg-background/90 px-5 backdrop-blur-lg lg:px-8"><Button variant="ghost" size="icon" className="mr-3 lg:hidden" onClick={() => setOpen(true)} aria-label="Abrir menu"><Menu /></Button><div><StatusCode>{code}</StatusCode><h1 className="font-display text-xl font-bold uppercase text-foreground">{title}</h1></div><div className="ml-auto flex items-center gap-3"><span className="hidden text-right text-xs text-muted-foreground sm:block">Nível operacional<br/><b className="text-foreground">Em formação</b></span><a href="/perfil" aria-label="Perfil" className="grid size-9 place-items-center border border-border bg-muted font-mono text-xs hover:border-primary">OP</a></div></header>
         <main className="mx-auto max-w-[1500px] p-5 lg:p-8">{children}</main>
       </div>
       {open && <button aria-label="Fechar menu" className="fixed inset-0 z-40 bg-overlay lg:hidden" onClick={() => setOpen(false)} />}

@@ -1,8 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Medal } from "lucide-react";
+import { DemoTag, RankingTable } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
-import { SectionHeading } from "@/components/section-heading";
-import { Tabs,TabsContent,TabsList,TabsTrigger } from "@/components/ui/tabs";
-import { ranking } from "@/lib/demo-data";
-export const Route=createFileRoute("/ranking")({head:()=>({meta:[{title:"Ranking de desempenho — COMANDO 01"},{name:"description",content:"Quadro geral de desempenho acadêmico."},{property:"og:title",content:"Ranking — COMANDO 01"},{property:"og:description",content:"Acompanhe o quadro geral de desempenho."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
-function Board(){return <div className="mt-8 divide-y divide-border border border-border">{ranking.map(r=><div key={r.position} className={`grid grid-cols-[45px_1fr_auto] items-center gap-3 p-4 ${r.name==="Você"?"bg-primary/10":"bg-card"}`}><b className="font-mono text-primary">{String(r.position).padStart(2,"0")}</b><div><strong className="text-sm">{r.name}</strong><span className="block text-xs text-muted-foreground">Sequência de {r.streak} dias</span></div><b className="font-mono">{r.score} pts</b></div>)}</div>};function Page(){return <><PublicHeader/><main className="mx-auto min-h-screen max-w-4xl px-5 pb-20 pt-32"><div className="flex gap-6"><Medal className="hidden size-14 text-primary sm:block"/><SectionHeading code="CLASSIFICAÇÃO // SEMANAL" title="Quadro operacional" copy="Pontuação demonstrativa para apresentação da estrutura. A classificação real será formada por resultados válidos."/></div><Tabs defaultValue="geral" className="mt-10"><TabsList><TabsTrigger value="geral">Geral</TabsTrigger><TabsTrigger value="grupo">Meu grupo</TabsTrigger></TabsList><TabsContent value="geral"><Board/></TabsContent><TabsContent value="grupo"><div className="mt-8 border border-dashed border-border p-10 text-center text-sm text-muted-foreground">Entre em um grupo para visualizar esta classificação.</div></TabsContent></Tabs></main></>}
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { group, ranking } from "@/lib/demo-data";
+
+export const Route = createFileRoute("/ranking")({ head: () => ({ meta: [{ title: "Ranking operacional — COMANDO 01" }, { name: "description", content: "Quadro geral e por grupo de aproveitamento, operações e pontos." }, { property: "og:title", content: "Ranking operacional — COMANDO 01" }, { property: "og:description", content: "Acompanhe sua posição no quadro geral e no seu grupo." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" }] }), component: Page });
+
+function Page() {
+  return (
+    <>
+      <PublicHeader />
+      <main className="mx-auto min-h-screen max-w-[1200px] px-5 pb-20 pt-28 lg:px-10">
+        <div className="flex items-end justify-between gap-6 border-b border-border pb-8"><div><span className="label-ops">C01 // RANK</span><h1 className="mt-2 font-display text-5xl font-black uppercase sm:text-6xl">Ranking operacional</h1></div><DemoTag /></div>
+        <Tabs defaultValue="geral" className="mt-8">
+          <TabsList className="rounded-none border border-border bg-secondary p-0"><TabsTrigger value="geral" className="rounded-none px-5 font-mono text-[11px] uppercase tracking-widest">Geral</TabsTrigger><TabsTrigger value="grupo" className="rounded-none px-5 font-mono text-[11px] uppercase tracking-widest">Meu grupo</TabsTrigger></TabsList>
+          <TabsContent value="geral" className="mt-6"><RankingTable rows={ranking} /></TabsContent>
+          <TabsContent value="grupo" className="mt-6"><p className="mb-4 label-ops">{group.name} · {group.members} operadores</p><RankingTable rows={ranking.slice(2, 8).map((r, i) => ({ ...r, position: i + 1 }))} /></TabsContent>
+        </Tabs>
+      </main>
+    </>
+  );
+}
