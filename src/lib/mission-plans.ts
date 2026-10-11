@@ -61,7 +61,7 @@ export async function getPlanDetail(planId: string, userId: string) {
   if (error) throw error;
   if (!plan) throw new Error("Plano de missão não encontrado.");
   const missions: Mission[] = (plan.missions ?? []).map((mission) => ({ ...mission, sources: parseSources(mission.sources), subject: Array.isArray(mission.subject) ? mission.subject[0] ?? null : mission.subject })).sort((a, b) => a.position - b.position);
-  return { plan: { ...plan, missions } as Plan, progress: progress ?? [], sourceProgress: sourceProgress ?? [], notes: notes ?? [], events: events ?? [], sessions: sessions ?? [], isStaff: (roles ?? []).some((r) => r.role === "admin" || r.role === "moderator"), canEdit: plan.owner_id === userId || (roles ?? []).some((r) => r.role === "admin" || r.role === "moderator"), hasAccess: plan.access_level !== "SPECIAL" || Boolean(access) };
+  return { plan: { ...plan, missions } as Plan, progress: progress ?? [], sourceProgress: sourceProgress ?? [], notes: notes ?? [], events: events ?? [], sessions: sessions ?? [], isStaff: (roles ?? []).some((r) => r.role === "admin" || r.role === "moderator"), canEdit: plan.owner_id === userId || (plan.owner_id === null && (roles ?? []).some((r) => r.role === "admin" || r.role === "moderator")), hasAccess: plan.owner_id === userId || (roles ?? []).some((r) => r.role === "admin" || r.role === "moderator") || plan.access_level !== "SPECIAL" || Boolean(access) };
 }
 
 export function nextStudyDay(date: Date) {
