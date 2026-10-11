@@ -17,10 +17,10 @@ export function parseSources(value: Json): MissionSource[] {
   if (!Array.isArray(value)) return [];
   return value.flatMap((item) => {
     if (!item || typeof item !== "object" || Array.isArray(item)) return [];
-    const label = typeof item.label === "string" ? item.label : "Material";
-    const description = typeof item.description === "string" ? item.description : "";
-    const url = typeof item.url === "string" ? item.url : undefined;
-    return [{ label, description, url }];
+    const label = typeof item["label"] === "string" ? item["label"] : "Material";
+    const description = typeof item["description"] === "string" ? item["description"] : "";
+    const url = typeof item["url"] === "string" ? item["url"] : null;
+    return [url ? { label, description, url } : { label, description }];
   });
 }
 
