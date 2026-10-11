@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
+import { useRef, useState } from "react";
 import hero from "@/assets/hero-armory.jpg";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import { DossierCard } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
 import { simulations } from "@/lib/demo-data";
