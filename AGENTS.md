@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep public pages and authenticated operations separate; public discovery remains indexable while account data stays behind the managed auth gate.
+- Use small domain components and shared demo-data modules so database-backed data can replace fixtures without redesigning pages.

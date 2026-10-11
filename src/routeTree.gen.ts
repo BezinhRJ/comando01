@@ -10,33 +10,196 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as ConquistasRouteImport } from './routes/conquistas'
+import { Route as EsqueciASenhaRouteImport } from './routes/esqueci-a-senha'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as RankingRouteImport } from './routes/ranking'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as SimuladosRouteImport } from './routes/simulados'
+import { Route as AuthenticatedBaseRouteImport } from './routes/_authenticated/base'
+import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
+import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/intel'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
+import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
+import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConquistasRoute = ConquistasRouteImport.update({
+  id: '/conquistas',
+  path: '/conquistas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsqueciASenhaRoute = EsqueciASenhaRouteImport.update({
+  id: '/esqueci-a-senha',
+  path: '/esqueci-a-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RankingRoute = RankingRouteImport.update({
+  id: '/ranking',
+  path: '/ranking',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimuladosRoute = SimuladosRouteImport.update({
+  id: '/simulados',
+  path: '/simulados',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBaseRoute = AuthenticatedBaseRouteImport.update({
+  id: '/base',
+  path: '/base',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGruposRoute = AuthenticatedGruposRouteImport.update({
+  id: '/grupos',
+  path: '/grupos',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedIntelRoute = AuthenticatedIntelRouteImport.update({
+  id: '/intel',
+  path: '/intel',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPlanoDeMissaoRoute =
+  AuthenticatedPlanoDeMissaoRouteImport.update({
+    id: '/plano-de-missao',
+    path: '/plano-de-missao',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const SimuladosIdRoute = SimuladosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => SimuladosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/conquistas': typeof ConquistasRoute
+  '/esqueci-a-senha': typeof EsqueciASenhaRoute
+  '/login': typeof LoginRoute
+  '/ranking': typeof RankingRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/simulados': typeof SimuladosRouteWithChildren
+  '/base': typeof AuthenticatedBaseRoute
+  '/grupos': typeof AuthenticatedGruposRoute
+  '/intel': typeof AuthenticatedIntelRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/simulados/$id': typeof SimuladosIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/conquistas': typeof ConquistasRoute
+  '/esqueci-a-senha': typeof EsqueciASenhaRoute
+  '/login': typeof LoginRoute
+  '/ranking': typeof RankingRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/simulados': typeof SimuladosRouteWithChildren
+  '/base': typeof AuthenticatedBaseRoute
+  '/grupos': typeof AuthenticatedGruposRoute
+  '/intel': typeof AuthenticatedIntelRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
+  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/simulados/$id': typeof SimuladosIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/conquistas': typeof ConquistasRoute
+  '/esqueci-a-senha': typeof EsqueciASenhaRoute
+  '/login': typeof LoginRoute
+  '/ranking': typeof RankingRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/simulados': typeof SimuladosRouteWithChildren
+  '/_authenticated/base': typeof AuthenticatedBaseRoute
+  '/_authenticated/grupos': typeof AuthenticatedGruposRoute
+  '/_authenticated/intel': typeof AuthenticatedIntelRoute
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
+  '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/simulados/$id': typeof SimuladosIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/conquistas'
+    | '/esqueci-a-senha'
+    | '/login'
+    | '/ranking'
+    | '/reset-password'
+    | '/simulados'
+    | '/base'
+    | '/grupos'
+    | '/intel'
+    | '/perfil'
+    | '/plano-de-missao'
+    | '/simulados/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/conquistas'
+    | '/esqueci-a-senha'
+    | '/login'
+    | '/ranking'
+    | '/reset-password'
+    | '/simulados'
+    | '/base'
+    | '/grupos'
+    | '/intel'
+    | '/perfil'
+    | '/plano-de-missao'
+    | '/simulados/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/conquistas'
+    | '/esqueci-a-senha'
+    | '/login'
+    | '/ranking'
+    | '/reset-password'
+    | '/simulados'
+    | '/_authenticated/base'
+    | '/_authenticated/grupos'
+    | '/_authenticated/intel'
+    | '/_authenticated/perfil'
+    | '/_authenticated/plano-de-missao'
+    | '/simulados/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  ConquistasRoute: typeof ConquistasRoute
+  EsqueciASenhaRoute: typeof EsqueciASenhaRoute
+  LoginRoute: typeof LoginRoute
+  RankingRoute: typeof RankingRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  SimuladosRoute: typeof SimuladosRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +211,140 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conquistas': {
+      id: '/conquistas'
+      path: '/conquistas'
+      fullPath: '/conquistas'
+      preLoaderRoute: typeof ConquistasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/esqueci-a-senha': {
+      id: '/esqueci-a-senha'
+      path: '/esqueci-a-senha'
+      fullPath: '/esqueci-a-senha'
+      preLoaderRoute: typeof EsqueciASenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ranking': {
+      id: '/ranking'
+      path: '/ranking'
+      fullPath: '/ranking'
+      preLoaderRoute: typeof RankingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/simulados': {
+      id: '/simulados'
+      path: '/simulados'
+      fullPath: '/simulados'
+      preLoaderRoute: typeof SimuladosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/base': {
+      id: '/_authenticated/base'
+      path: '/base'
+      fullPath: '/base'
+      preLoaderRoute: typeof AuthenticatedBaseRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/grupos': {
+      id: '/_authenticated/grupos'
+      path: '/grupos'
+      fullPath: '/grupos'
+      preLoaderRoute: typeof AuthenticatedGruposRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/intel': {
+      id: '/_authenticated/intel'
+      path: '/intel'
+      fullPath: '/intel'
+      preLoaderRoute: typeof AuthenticatedIntelRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/plano-de-missao': {
+      id: '/_authenticated/plano-de-missao'
+      path: '/plano-de-missao'
+      fullPath: '/plano-de-missao'
+      preLoaderRoute: typeof AuthenticatedPlanoDeMissaoRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/simulados/$id': {
+      id: '/simulados/$id'
+      path: '/$id'
+      fullPath: '/simulados/$id'
+      preLoaderRoute: typeof SimuladosIdRouteImport
+      parentRoute: typeof SimuladosRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBaseRoute: typeof AuthenticatedBaseRoute
+  AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
+  AuthenticatedIntelRoute: typeof AuthenticatedIntelRoute
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+  AuthenticatedPlanoDeMissaoRoute: typeof AuthenticatedPlanoDeMissaoRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBaseRoute: AuthenticatedBaseRoute,
+  AuthenticatedGruposRoute: AuthenticatedGruposRoute,
+  AuthenticatedIntelRoute: AuthenticatedIntelRoute,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+  AuthenticatedPlanoDeMissaoRoute: AuthenticatedPlanoDeMissaoRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface SimuladosRouteChildren {
+  SimuladosIdRoute: typeof SimuladosIdRoute
+}
+
+const SimuladosRouteChildren: SimuladosRouteChildren = {
+  SimuladosIdRoute: SimuladosIdRoute,
+}
+
+const SimuladosRouteWithChildren = SimuladosRoute._addFileChildren(
+  SimuladosRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  ConquistasRoute: ConquistasRoute,
+  EsqueciASenhaRoute: EsqueciASenhaRoute,
+  LoginRoute: LoginRoute,
+  RankingRoute: RankingRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  SimuladosRoute: SimuladosRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
