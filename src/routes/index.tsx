@@ -3,6 +3,7 @@ import { ArrowRight, Volume2, VolumeX } from "lucide-react";
 import { useRef, useState } from "react";
 import hero from "@/assets/hero-armory.jpg";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
+import heroVideoMobile from "@/assets/hero-video-mobile.mp4.asset.json";
 import { DossierCard } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
 import { simulations } from "@/lib/demo-data";
@@ -23,6 +24,16 @@ function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
+  // iOS Safari só permite autoplay se o atributo muted existir no HTML;
+  // o React aplica muted como propriedade, então forçamos via ref.
+  const setVideoRef = (video: HTMLVideoElement | null) => {
+    videoRef.current = video;
+    if (video) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  };
+
   const toggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
@@ -34,7 +45,10 @@ function Home() {
     <div className="bg-background text-foreground">
       <PublicHeader transparent />
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <video ref={videoRef} src={heroVideo.url} poster={hero} autoPlay loop muted playsInline className="absolute inset-0 size-full object-cover object-[70%_center]" />
+        <video ref={setVideoRef} poster={hero} autoPlay loop muted playsInline preload="auto" className="absolute inset-0 size-full object-cover object-[70%_center]">
+          <source src={heroVideoMobile.url} type="video/mp4" media="(max-width: 768px)" />
+          <source src={heroVideo.url} type="video/mp4" />
+        </video>
         <div className="absolute inset-0 bg-background/25" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
