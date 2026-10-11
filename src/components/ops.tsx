@@ -114,7 +114,7 @@ export function RankingTable({ rows }: { rows: { position: number; name: string;
   );
 }
 
-export function DossierCard({ item, coverUrl, action }: { item: Simulation; coverUrl?: string | null; action?: ReactNode }) {
+export function DossierCard({ item, coverUrl, action }: { item: Simulation; coverUrl?: string | null | undefined; action?: ReactNode }) {
   const h = Math.floor(item.minutes / 60), m = item.minutes % 60;
   const done = item.status === "done";
   return (
