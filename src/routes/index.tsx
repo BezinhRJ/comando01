@@ -24,6 +24,16 @@ function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
 
+  // iOS Safari só permite autoplay se o atributo muted existir no HTML;
+  // o React aplica muted como propriedade, então forçamos via ref.
+  const setVideoRef = (video: HTMLVideoElement | null) => {
+    videoRef.current = video;
+    if (video) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  };
+
   const toggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
