@@ -12,7 +12,7 @@ function greeting() { const h = new Date().getHours(); return h < 12 ? "Bom dia"
 
 function Base() {
   const [name, setName] = useState("Operador");
-  useEffect(() => { void (async () => { const { data: { user } } = await supabase.auth.getUser(); if (!user) return; const { data } = await supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle(); if (data?.display_name) setName(data.display_name.split(" ")[0]); })(); }, []);
+  useEffect(() => { void (async () => { const { data: { user } } = await supabase.auth.getUser(); if (!user) return; const { data } = await supabase.from("profiles").select("display_name").eq("id", user.id).maybeSingle(); if (data?.display_name) setName(data.display_name.split(" ")[0] ?? "Operador"); })(); }, []);
   const critical = [...intel].sort((a, b) => a.value - b.value)[0]!;
   return (
     <AppShell title="Base" code="C01 // BASE-01">
