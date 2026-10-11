@@ -23,6 +23,7 @@ import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
 import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
+import { Route as AuthenticatedPlanoDeMissaoIdRouteImport } from './routes/_authenticated/plano-de-missao.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -94,6 +95,12 @@ const SimuladosIdRoute = SimuladosIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => SimuladosRoute,
 } as any)
+const AuthenticatedPlanoDeMissaoIdRoute =
+  AuthenticatedPlanoDeMissaoIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedPlanoDeMissaoRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -107,8 +114,9 @@ export interface FileRoutesByFullPath {
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
-  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -122,8 +130,9 @@ export interface FileRoutesByTo {
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
-  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -139,8 +148,9 @@ export interface FileRoutesById {
   '/_authenticated/grupos': typeof AuthenticatedGruposRoute
   '/_authenticated/intel': typeof AuthenticatedIntelRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
-  '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRoute
+  '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/_authenticated/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -158,6 +168,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/plano-de-missao'
     | '/simulados/$id'
+    | '/plano-de-missao/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -173,6 +184,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/plano-de-missao'
     | '/simulados/$id'
+    | '/plano-de-missao/$id'
   id:
     | '__root__'
     | '/'
@@ -189,6 +201,7 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/_authenticated/plano-de-missao'
     | '/simulados/$id'
+    | '/_authenticated/plano-de-missao/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -302,15 +315,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimuladosIdRouteImport
       parentRoute: typeof SimuladosRoute
     }
+    '/_authenticated/plano-de-missao/$id': {
+      id: '/_authenticated/plano-de-missao/$id'
+      path: '/$id'
+      fullPath: '/plano-de-missao/$id'
+      preLoaderRoute: typeof AuthenticatedPlanoDeMissaoIdRouteImport
+      parentRoute: typeof AuthenticatedPlanoDeMissaoRoute
+    }
   }
 }
+
+interface AuthenticatedPlanoDeMissaoRouteChildren {
+  AuthenticatedPlanoDeMissaoIdRoute: typeof AuthenticatedPlanoDeMissaoIdRoute
+}
+
+const AuthenticatedPlanoDeMissaoRouteChildren: AuthenticatedPlanoDeMissaoRouteChildren =
+  {
+    AuthenticatedPlanoDeMissaoIdRoute: AuthenticatedPlanoDeMissaoIdRoute,
+  }
+
+const AuthenticatedPlanoDeMissaoRouteWithChildren =
+  AuthenticatedPlanoDeMissaoRoute._addFileChildren(
+    AuthenticatedPlanoDeMissaoRouteChildren,
+  )
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedBaseRoute: typeof AuthenticatedBaseRoute
   AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
   AuthenticatedIntelRoute: typeof AuthenticatedIntelRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
-  AuthenticatedPlanoDeMissaoRoute: typeof AuthenticatedPlanoDeMissaoRoute
+  AuthenticatedPlanoDeMissaoRoute: typeof AuthenticatedPlanoDeMissaoRouteWithChildren
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -318,7 +352,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGruposRoute: AuthenticatedGruposRoute,
   AuthenticatedIntelRoute: AuthenticatedIntelRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
-  AuthenticatedPlanoDeMissaoRoute: AuthenticatedPlanoDeMissaoRoute,
+  AuthenticatedPlanoDeMissaoRoute: AuthenticatedPlanoDeMissaoRouteWithChildren,
 }
 
 const AuthenticatedRouteRouteWithChildren =
