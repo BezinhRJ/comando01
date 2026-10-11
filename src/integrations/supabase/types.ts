@@ -104,12 +104,123 @@ export type Database = {
         }
         Relationships: []
       }
+      mission_calendar_events: {
+        Row: {
+          completed: boolean
+          created_at: string
+          id: string
+          is_review: boolean
+          mission_id: string | null
+          plan_id: string
+          scheduled_date: string
+          subject_id: string | null
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          created_at?: string
+          id?: string
+          is_review?: boolean
+          mission_id?: string | null
+          plan_id: string
+          scheduled_date: string
+          subject_id?: string | null
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          created_at?: string
+          id?: string
+          is_review?: boolean
+          mission_id?: string | null
+          plan_id?: string
+          scheduled_date?: string
+          subject_id?: string | null
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_calendar_events_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mission_calendar_events_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mission_calendar_events_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mission_calendar_events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      mission_notes: {
+        Row: {
+          id: string
+          mission_id: string
+          note: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          mission_id: string
+          note?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          mission_id?: string
+          note?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_notes_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mission_notes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       mission_progress: {
         Row: {
           completed: boolean
           completed_at: string | null
           id: string
           mission_id: string
+          studied_minutes: number
           updated_at: string
           user_id: string
         }
@@ -118,6 +229,7 @@ export type Database = {
           completed_at?: string | null
           id?: string
           mission_id: string
+          studied_minutes?: number
           updated_at?: string
           user_id: string
         }
@@ -126,6 +238,7 @@ export type Database = {
           completed_at?: string | null
           id?: string
           mission_id?: string
+          studied_minutes?: number
           updated_at?: string
           user_id?: string
         }
@@ -146,36 +259,90 @@ export type Database = {
           },
         ]
       }
+      mission_source_progress: {
+        Row: {
+          completed: boolean
+          id: string
+          mission_id: string
+          source_index: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed?: boolean
+          id?: string
+          mission_id: string
+          source_index: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed?: boolean
+          id?: string
+          mission_id?: string
+          source_index?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "mission_source_progress_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mission_source_progress_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       missions: {
         Row: {
+          attention: string | null
           code: string
           description: string
+          doctrine: string[]
           estimated_minutes: number
           id: string
           plan_id: string
           position: number
+          sources: Json
           subject_id: string | null
           title: string
+          updated_at: string
         }
         Insert: {
+          attention?: string | null
           code: string
           description?: string
+          doctrine?: string[]
           estimated_minutes?: number
           id?: string
           plan_id: string
           position?: number
+          sources?: Json
           subject_id?: string | null
           title: string
+          updated_at?: string
         }
         Update: {
+          attention?: string | null
           code?: string
           description?: string
+          doctrine?: string[]
           estimated_minutes?: number
           id?: string
           plan_id?: string
           position?: number
+          sources?: Json
           subject_id?: string | null
           title?: string
+          updated_at?: string
         }
         Relationships: [
           {
@@ -190,6 +357,106 @@ export type Database = {
             columns: ["subject_id"]
             isOneToOne: false
             referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plan_access: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          granted_by: string | null
+          id: string
+          plan_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          granted_by?: string | null
+          id?: string
+          plan_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          granted_by?: string | null
+          id?: string
+          plan_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_access_granted_by_fkey"
+            columns: ["granted_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plan_access_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plan_access_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      plan_activations: {
+        Row: {
+          active: boolean
+          created_at: string
+          daily_hours: number
+          id: string
+          plan_id: string
+          start_date: string
+          target_date: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          daily_hours?: number
+          id?: string
+          plan_id: string
+          start_date?: string
+          target_date?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          daily_hours?: number
+          id?: string
+          plan_id?: string
+          start_date?: string
+          target_date?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "plan_activations_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "plan_activations_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
         ]
@@ -415,27 +682,137 @@ export type Database = {
       }
       study_plans: {
         Row: {
+          access_level: string
+          category: string
           code: string
+          cover_path: string | null
+          created_at: string
           description: string
           id: string
           is_published: boolean
+          owner_id: string | null
+          review_threshold: number
+          source_plan_id: string | null
           title: string
+          updated_at: string
         }
         Insert: {
+          access_level?: string
+          category?: string
           code: string
+          cover_path?: string | null
+          created_at?: string
           description?: string
           id?: string
           is_published?: boolean
+          owner_id?: string | null
+          review_threshold?: number
+          source_plan_id?: string | null
           title: string
+          updated_at?: string
         }
         Update: {
+          access_level?: string
+          category?: string
           code?: string
+          cover_path?: string | null
+          created_at?: string
           description?: string
           id?: string
           is_published?: boolean
+          owner_id?: string | null
+          review_threshold?: number
+          source_plan_id?: string | null
           title?: string
+          updated_at?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "study_plans_owner_id_fkey"
+            columns: ["owner_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "study_plans_source_plan_id_fkey"
+            columns: ["source_plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      study_sessions: {
+        Row: {
+          accuracy: number | null
+          calendar_event_id: string | null
+          correct_answers: number
+          created_at: string
+          id: string
+          mission_id: string
+          plan_id: string
+          questions: number
+          studied_on: string
+          studied_seconds: number
+          user_id: string
+        }
+        Insert: {
+          accuracy?: number | null
+          calendar_event_id?: string | null
+          correct_answers?: number
+          created_at?: string
+          id?: string
+          mission_id: string
+          plan_id: string
+          questions?: number
+          studied_on?: string
+          studied_seconds?: number
+          user_id: string
+        }
+        Update: {
+          accuracy?: number | null
+          calendar_event_id?: string | null
+          correct_answers?: number
+          created_at?: string
+          id?: string
+          mission_id?: string
+          plan_id?: string
+          questions?: number
+          studied_on?: string
+          studied_seconds?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "study_sessions_calendar_event_id_fkey"
+            columns: ["calendar_event_id"]
+            isOneToOne: false
+            referencedRelation: "mission_calendar_events"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "study_sessions_mission_id_fkey"
+            columns: ["mission_id"]
+            isOneToOne: false
+            referencedRelation: "missions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "study_sessions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "study_plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "study_sessions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       subjects: {
         Row: {
@@ -494,15 +871,39 @@ export type Database = {
           },
         ]
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -629,6 +1030,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
