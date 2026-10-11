@@ -1,0 +1,10 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import { toast } from "sonner";
+import { Brand } from "@/components/brand";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+export const Route=createFileRoute("/esqueci-a-senha")({head:()=>({meta:[{title:"Recuperar acesso — COMANDO 01"},{name:"description",content:"Solicite um link seguro para redefinir sua senha."},{property:"og:title",content:"Recuperar acesso — COMANDO 01"},{property:"og:description",content:"Recupere seu acesso à plataforma."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
+function Page(){const[email,setEmail]=useState("");const submit=async(e:React.FormEvent)=>{e.preventDefault();const{error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:`${window.location.origin}/reset-password`});error?toast.error(error.message):toast.success("Enviamos as instruções para o seu e-mail.")};return <main className="flex min-h-screen items-center justify-center p-5"><div className="w-full max-w-md"><Brand/><h1 className="mt-12 font-display text-4xl font-bold uppercase">Recuperar acesso</h1><p className="mt-2 text-sm text-muted-foreground">Você receberá um link seguro para definir uma nova senha.</p><form onSubmit={submit} className="mt-8 space-y-4"><div><Label htmlFor="email">E-mail cadastrado</Label><Input id="email" type="email" required value={email} onChange={e=>setEmail(e.target.value)} className="mt-2 h-11"/></div><Button size="lg" className="w-full">Enviar instruções</Button></form><Link to="/login" search={{mode:"login"}} className="mt-6 block text-center text-sm text-primary">Voltar ao acesso</Link></div></main>}

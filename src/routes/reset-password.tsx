@@ -1,0 +1,10 @@
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { Brand } from "@/components/brand";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { supabase } from "@/integrations/supabase/client";
+export const Route=createFileRoute("/reset-password")({head:()=>({meta:[{title:"Nova senha — COMANDO 01"},{name:"description",content:"Defina uma nova senha para sua conta."},{property:"og:title",content:"Nova senha — COMANDO 01"},{property:"og:description",content:"Conclua a recuperação do seu acesso."},{property:"og:type",content:"website"},{name:"twitter:card",content:"summary"}]}),component:Page});
+function Page(){const[p,setP]=useState("");const[valid,setValid]=useState(false);const navigate=useNavigate();useEffect(()=>{setValid(window.location.hash.includes("type=recovery")||window.location.search.includes("type=recovery"));},[]);const submit=async(e:React.FormEvent)=>{e.preventDefault();const{error}=await supabase.auth.updateUser({password:p});if(error){toast.error(error.message);return}toast.success("Senha atualizada.");await navigate({to:"/base"})};return <main className="flex min-h-screen items-center justify-center p-5"><div className="w-full max-w-md"><Brand/><h1 className="mt-12 font-display text-4xl font-bold uppercase">Definir nova senha</h1>{!valid?<p className="mt-5 border border-warning/30 bg-warning/10 p-4 text-sm text-warning">Abra esta página pelo link de recuperação enviado ao seu e-mail.</p>:<form onSubmit={submit} className="mt-8 space-y-4"><div><Label htmlFor="password">Nova senha</Label><Input id="password" type="password" required minLength={8} value={p} onChange={e=>setP(e.target.value)} className="mt-2 h-11"/></div><Button size="lg" className="w-full">Atualizar senha</Button></form>}</div></main>}
