@@ -1,6 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Volume2, VolumeX } from "lucide-react";
+import { useRef, useState } from "react";
 import hero from "@/assets/hero-armory.jpg";
+import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import { DossierCard } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
 import { simulations } from "@/lib/demo-data";
@@ -18,16 +20,29 @@ const modules = [
 ] as const;
 
 function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
   return (
     <div className="bg-background text-foreground">
       <PublicHeader transparent />
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={hero} alt="Sala de equipamentos táticos em penumbra" width={1920} height={1088} className="absolute inset-0 size-full object-cover object-[70%_center]" />
+        <video ref={videoRef} src={heroVideo.url} poster={hero} autoPlay loop muted playsInline className="absolute inset-0 size-full object-cover object-[70%_center]" />
         <div className="absolute inset-0 bg-background/25" />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
         <div className="absolute inset-0 tactical-grid opacity-[0.25]" />
         <div className="pointer-events-none absolute right-6 top-24 hidden text-right font-mono text-[10px] leading-5 tracking-widest text-subtle lg:block">22°54'S 43°10'W<br />SETOR 01 · ARMORY<br />SYS ONLINE</div>
+        <button type="button" onClick={toggleSound} aria-label={muted ? "Ativar som do vídeo" : "Desativar som do vídeo"} className="absolute bottom-6 right-6 z-10 flex size-11 items-center justify-center border border-foreground/25 bg-background/60 text-foreground backdrop-blur transition-colors hover:border-foreground">
+          {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
+        </button>
         <div className="relative mx-auto w-full max-w-[1500px] px-5 pt-24 lg:px-10">
           <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">
             <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"><span className="h-px w-8 bg-primary" />Preparação tática para carreiras policiais</span>
