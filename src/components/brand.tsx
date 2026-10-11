@@ -1,9 +1,16 @@
+import logo from "@/assets/logo.png.asset.json";
 import { Link } from "@tanstack/react-router";
 
 export function Brand({ compact = false }: { compact?: boolean }) {
   return (
     <Link to="/" className="group inline-flex items-center gap-3" aria-label="COMANDO 01 — início">
-      <span className="grid size-9 place-items-center border border-primary font-display text-sm font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">C01</span>
+      <img
+        src={logo.url}
+        alt=""
+        width={256}
+        height={256}
+        className="size-12 shrink-0 object-contain transition-transform duration-300 group-hover:scale-105"
+      />
       {!compact && <span className="font-display text-lg font-bold uppercase text-foreground">Comando <b className="text-primary">01</b></span>}
     </Link>
   );
