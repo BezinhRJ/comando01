@@ -114,14 +114,15 @@ export function RankingTable({ rows }: { rows: { position: number; name: string;
   );
 }
 
-export function DossierCard({ item }: { item: Simulation }) {
+export function DossierCard({ item, coverUrl, action }: { item: Simulation; coverUrl?: string | null; action?: ReactNode }) {
   const h = Math.floor(item.minutes / 60), m = item.minutes % 60;
   const done = item.status === "done";
   return (
     <article className="ops-panel group flex flex-col">
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5"><span className="label-ops">C01 // {item.code}</span><span className="label-ops">{item.short}</span></div>
       <div className="relative aspect-[16/10] overflow-hidden">
-        <img src={opImages[item.image]} alt="" loading="lazy" width={1024} height={640} className="size-full object-cover opacity-70 grayscale-[35%] transition duration-500 group-hover:scale-[1.02] group-hover:opacity-85" />
+        {action}
+        <img src={coverUrl || opImages[item.image]} alt="" loading="lazy" width={1024} height={640} className="size-full object-cover opacity-70 grayscale-[35%] transition duration-500 group-hover:scale-[1.02] group-hover:opacity-85" />
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
         <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-widest text-muted-foreground">{item.phase.toUpperCase()}</span>
       </div>
