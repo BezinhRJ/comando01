@@ -6,7 +6,7 @@ import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import heroVideoMobile from "@/assets/hero-video-mobile.mp4.asset.json";
 import { DossierCard } from "@/components/ops";
 import { PublicHeader } from "@/components/public-header";
-import { simulations } from "@/lib/demo-data";
+import { useSimulationCards } from "@/lib/simulation-cards";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [{ title: "COMANDO 01 — Preparação para concursos policiais" }, { name: "description", content: "Simulados, cronogramas e inteligência de desempenho para candidatos às principais carreiras policiais." }, { property: "og:title", content: "COMANDO 01 — Preparação tática para carreiras policiais" }, { property: "og:description", content: "Planeje. Treine. Evolua. Conquiste. Simulados, Plano de Missão e Intel em um centro de operações." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
@@ -23,6 +23,7 @@ const modules = [
 function Home() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
+  const sims = useSimulationCards();
 
   // iOS Safari só permite autoplay se o atributo muted existir no HTML;
   // o React aplica muted como propriedade, então forçamos via ref.
@@ -90,7 +91,7 @@ function Home() {
             <div><span className="label-ops">Arquivo // Operações</span><h2 className="mt-2 font-display text-5xl font-black uppercase">Operações em destaque</h2></div>
             <Link to="/simulados" className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground sm:block">Ver todas →</Link>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{simulations.slice(0, 4).map((s) => <DossierCard key={s.id} item={s} />)}</div>
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{sims.items.slice(0, 4).map((s) => <DossierCard key={s.id} item={s} coverUrl={sims.covers[s.id]} pending={!sims.ready} />)}</div>
         </div>
       </section>
 
