@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Lock } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Insignia } from "./insignia";
 import command from "@/assets/op-command.jpg";
 import corridor from "@/assets/op-corridor.jpg";
 import highway from "@/assets/op-highway.jpg";
@@ -144,4 +145,10 @@ export function DossierCard({ item, coverUrl, action, pending = false }: { item:
       </div>
     </article>
   );
+}
+
+/** Image that stays invisible until fully loaded, so stale or fallback pictures never flash. */
+export function FadeImg({ src, className }: { src: string; className?: string }) {
+  const [loaded, setLoaded] = useState<string | null>(null);
+  return <img key={src} src={src} alt="" width={1024} height={640} onLoad={() => setLoaded(src)} className={cn("size-full object-cover grayscale-[35%] transition duration-500 group-hover:scale-[1.02]", loaded === src ? "opacity-70 group-hover:opacity-85" : "opacity-0", className)} />;
 }
