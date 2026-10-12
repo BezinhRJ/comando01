@@ -30,7 +30,7 @@ function Admin() {
   return (
     <AppShell title="Administração" code="C01 // ADM · CONTROLE TOTAL">
       <Tabs defaultValue="users">
-        <TabsList className="mb-5 flex-wrap">{[["users", "Usuários"], ["plans", "Planos"], ["sims", "Simulados"], ["medals", "Medalhas"], ["shop", "Shop 01"]].map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}</TabsList>
+        <TabsList className="mb-5 flex-wrap">{([["users", "Usuários"], ["plans", "Planos"], ["sims", "Simulados"], ["medals", "Medalhas"], ["shop", "Shop 01"]] as const).map(([v, l]) => <TabsTrigger key={v} value={v}>{l}</TabsTrigger>)}</TabsList>
         <TabsContent value="users"><UsersTab myId={me.id} /></TabsContent>
         <TabsContent value="plans"><PlansTab /></TabsContent>
         <TabsContent value="sims"><SimsTab /></TabsContent>

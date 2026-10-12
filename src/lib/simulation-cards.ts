@@ -21,7 +21,7 @@ export function useSimulationCards() {
     setCovers(Object.fromEntries((rows ?? []).map((r) => [r.simulation_key, urls[r.cover_path] ?? ""])));
     setItems((sims ?? []).map((s) => {
       const d = demo.find((x) => x.code === s.code);
-      return { id: s.code, code: s.code, title: s.title, institution: s.institution, short: s.short as Simulation["short"], career: s.career, board: s.board, questions: s.question_count, minutes: s.duration_minutes, phase: phaseLabel(s.phase), free: s.is_free, accuracy: d?.accuracy ?? 0, status: d?.status ?? "available", position: d?.position, image: s.image_key as Simulation["image"] };
+      return { id: s.code, code: s.code, title: s.title, institution: s.institution, short: s.short as Simulation["short"], career: s.career, board: s.board, questions: s.question_count, minutes: s.duration_minutes, phase: phaseLabel(s.phase), free: s.is_free, accuracy: d?.accuracy ?? 0, status: d?.status ?? "available", ...(d?.position ? { position: d.position } : {}), image: s.image_key as Simulation["image"] };
     }));
     setReady(true);
   };
