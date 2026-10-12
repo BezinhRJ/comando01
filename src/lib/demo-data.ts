@@ -7,12 +7,12 @@ export type Simulation = {
 };
 
 export const simulations: Simulation[] = [
-  { id: "sim-001", code: "OPS-014", title: "Operação Área Federal", institution: "Polícia Federal", short: "PF", career: "Agente", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pós-edital", free: true, accuracy: 78, status: "done", position: 217, image: "command" },
-  { id: "sim-002", code: "OPS-013", title: "Fronteira Integrada", institution: "Polícia Rodoviária Federal", short: "PRF", career: "Policial Rodoviário", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pré-edital", free: false, accuracy: 72, status: "available", image: "highway" },
-  { id: "sim-003", code: "OPS-012", title: "Inteligência Civil", institution: "Polícia Civil", short: "PC", career: "Investigador", board: "FGV", questions: 100, minutes: 300, phase: "Pós-edital", free: false, accuracy: 69, status: "available", image: "range" },
-  { id: "sim-004", code: "OPS-011", title: "Núcleo de Custódia", institution: "Polícia Penal", short: "PP", career: "Agente", board: "IBFC", questions: 80, minutes: 240, phase: "Pré-edital", free: true, accuracy: 81, status: "done", position: 94, image: "corridor" },
-  { id: "sim-005", code: "OPS-010", title: "Perícia Federal", institution: "Polícia Federal", short: "PF", career: "Escrivão", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pré-edital", free: false, accuracy: 0, status: "available", image: "range" },
-  { id: "sim-006", code: "OPS-009", title: "Patrulha Nacional", institution: "Polícia Rodoviária Federal", short: "PRF", career: "Policial Rodoviário", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pós-edital", free: false, accuracy: 0, status: "available", image: "highway" },
+  { id: "OPS-014", code: "OPS-014", title: "Operação Área Federal", institution: "Polícia Federal", short: "PF", career: "Agente", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pós-edital", free: true, accuracy: 78, status: "done", position: 217, image: "command" },
+  { id: "OPS-013", code: "OPS-013", title: "Fronteira Integrada", institution: "Polícia Rodoviária Federal", short: "PRF", career: "Policial Rodoviário", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pré-edital", free: false, accuracy: 72, status: "available", image: "highway" },
+  { id: "OPS-012", code: "OPS-012", title: "Inteligência Civil", institution: "Polícia Civil", short: "PC", career: "Investigador", board: "FGV", questions: 100, minutes: 300, phase: "Pós-edital", free: false, accuracy: 69, status: "available", image: "range" },
+  { id: "OPS-011", code: "OPS-011", title: "Núcleo de Custódia", institution: "Polícia Penal", short: "PP", career: "Agente", board: "IBFC", questions: 80, minutes: 240, phase: "Pré-edital", free: true, accuracy: 81, status: "done", position: 94, image: "corridor" },
+  { id: "OPS-010", code: "OPS-010", title: "Perícia Federal", institution: "Polícia Federal", short: "PF", career: "Escrivão", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pré-edital", free: false, accuracy: 0, status: "available", image: "range" },
+  { id: "OPS-009", code: "OPS-009", title: "Patrulha Nacional", institution: "Polícia Rodoviária Federal", short: "PRF", career: "Policial Rodoviário", board: "Cebraspe", questions: 120, minutes: 210, phase: "Pós-edital", free: false, accuracy: 0, status: "available", image: "highway" },
 ];
 
 export const missions = [
@@ -63,11 +63,11 @@ export const ranking = [
 export const group = { name: "Grupo Alfa RJ", code: "GRP-ALFA-RJ", members: 24, myPosition: 6, avgAccuracy: 74, ops: 318 };
 
 export const medals = [
-  { code: "HON-01", name: "Disciplina", description: "Mantenha 7 dias seguidos de estudo.", unlocked: true, shape: "shield" },
-  { code: "HON-02", name: "Constância", description: "Conclua 30 missões do plano.", unlocked: true, shape: "hex" },
-  { code: "HON-03", name: "Precisão", description: "Supere 80% em uma operação completa.", unlocked: true, shape: "diamond" },
-  { code: "HON-04", name: "Resistência", description: "Complete 5 operações de 3h ou mais.", unlocked: false, shape: "plate" },
-  { code: "HON-05", name: "Bravura", description: "Resolva 4.000 questões.", unlocked: true, shape: "shield" },
-  { code: "HON-06", name: "Bravura Distinta", description: "Entre nos 5% melhores de uma operação.", unlocked: false, shape: "hex" },
-  { code: "HON-07", name: "Honra de Comando", description: "Conclua um Plano de Missão completo.", unlocked: false, shape: "diamond" },
+  { code: "HON-01", name: "Disciplina", description: "Mantenha 7 dias seguidos de estudo.", unlocked: true, shape: "shield", insignia: "shield" },
+  { code: "HON-02", name: "Constância", description: "Conclua 30 missões do plano.", unlocked: true, shape: "hex", insignia: "chevrons" },
+  { code: "HON-03", name: "Precisão", description: "Supere 80% em uma operação completa.", unlocked: true, shape: "diamond", insignia: "crosshair" },
+  { code: "HON-04", name: "Resistência", description: "Complete 5 operações de 3h ou mais.", unlocked: false, shape: "plate", insignia: "laurel" },
+  { code: "HON-05", name: "Bravura", description: "Resolva 4.000 questões.", unlocked: true, shape: "shield", insignia: "star" },
+  { code: "HON-06", name: "Bravura Distinta", description: "Entre nos 5% melhores de uma operação.", unlocked: false, shape: "hex", insignia: "eagle" },
+  { code: "HON-07", name: "Honra de Comando", description: "Conclua um Plano de Missão completo.", unlocked: false, shape: "diamond", insignia: "crown" },
 ] as const;
