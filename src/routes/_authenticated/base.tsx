@@ -60,7 +60,7 @@ function Base() {
         </Panel>
 
         <Panel code="C01 // HON" title="Honrarias" className="lg:col-span-4" action={<Link to="/conquistas" className="label-ops hover:text-foreground">Todas →</Link>}>
-          <div className="grid grid-cols-3 gap-4">{medals.slice(0, 6).map((m) => <div key={m.code} className="text-center"><MedalPatch size="sm" name={m.name} unlocked={m.unlocked} shape={m.shape} /><span className="mt-2 block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">{m.name}</span></div>)}</div>
+          <div className="grid grid-cols-3 gap-4">{medals.slice(0, 6).map((m) => <div key={m.code} className="text-center"><MedalPatch size="sm" name={m.name} unlocked={m.unlocked} shape={m.shape} insignia={m.insignia} /><span className="mt-2 block font-mono text-[9px] uppercase tracking-wider text-muted-foreground">{m.name}</span></div>)}</div>
         </Panel>
       </div>
     </AppShell>
