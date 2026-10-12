@@ -16,7 +16,9 @@ import { Route as EsqueciASenhaRouteImport } from './routes/esqueci-a-senha'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SimuladosRouteImport } from './routes/simulados'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBaseRouteImport } from './routes/_authenticated/base'
 import { Route as AuthenticatedGestaoPlanosRouteImport } from './routes/_authenticated/gestao-planos'
 import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
@@ -61,10 +63,20 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopRoute = ShopRouteImport.update({
+  id: '/shop',
+  path: '/shop',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SimuladosRoute = SimuladosRouteImport.update({
   id: '/simulados',
   path: '/simulados',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedBaseRoute = AuthenticatedBaseRouteImport.update({
   id: '/base',
@@ -123,7 +135,9 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/ranking': typeof RankingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
+  '/admin': typeof AuthenticatedAdminRoute
   '/base': typeof AuthenticatedBaseRoute
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
@@ -141,7 +155,9 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/ranking': typeof RankingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
+  '/admin': typeof AuthenticatedAdminRoute
   '/base': typeof AuthenticatedBaseRoute
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
@@ -160,7 +176,9 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/ranking': typeof RankingRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/base': typeof AuthenticatedBaseRoute
   '/_authenticated/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/_authenticated/grupos': typeof AuthenticatedGruposRoute
@@ -180,7 +198,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/ranking'
     | '/reset-password'
+    | '/shop'
     | '/simulados'
+    | '/admin'
     | '/base'
     | '/gestao-planos'
     | '/grupos'
@@ -198,7 +218,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/ranking'
     | '/reset-password'
+    | '/shop'
     | '/simulados'
+    | '/admin'
     | '/base'
     | '/gestao-planos'
     | '/grupos'
@@ -216,7 +238,9 @@ export interface FileRouteTypes {
     | '/login'
     | '/ranking'
     | '/reset-password'
+    | '/shop'
     | '/simulados'
+    | '/_authenticated/admin'
     | '/_authenticated/base'
     | '/_authenticated/gestao-planos'
     | '/_authenticated/grupos'
@@ -236,6 +260,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RankingRoute: typeof RankingRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  ShopRoute: typeof ShopRoute
   SimuladosRoute: typeof SimuladosRouteWithChildren
 }
 
@@ -290,12 +315,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shop': {
+      id: '/shop'
+      path: '/shop'
+      fullPath: '/shop'
+      preLoaderRoute: typeof ShopRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/simulados': {
       id: '/simulados'
       path: '/simulados'
       fullPath: '/simulados'
       preLoaderRoute: typeof SimuladosRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/base': {
       id: '/_authenticated/base'
@@ -380,6 +419,7 @@ const AuthenticatedPlanoDeMissaoRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedBaseRoute: typeof AuthenticatedBaseRoute
   AuthenticatedGestaoPlanosRoute: typeof AuthenticatedGestaoPlanosRoute
   AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
@@ -389,6 +429,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedBaseRoute: AuthenticatedBaseRoute,
   AuthenticatedGestaoPlanosRoute: AuthenticatedGestaoPlanosRoute,
   AuthenticatedGruposRoute: AuthenticatedGruposRoute,
@@ -420,6 +461,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RankingRoute: RankingRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  ShopRoute: ShopRoute,
   SimuladosRoute: SimuladosRouteWithChildren,
 }
 export const routeTree = rootRouteImport

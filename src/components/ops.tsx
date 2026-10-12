@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Lock } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
+import { Insignia } from "./insignia";
 import command from "@/assets/op-command.jpg";
 import corridor from "@/assets/op-corridor.jpg";
 import highway from "@/assets/op-highway.jpg";
@@ -78,16 +79,16 @@ export function Sparkline({ values }: { values: number[] }) {
   );
 }
 
-export function MedalPatch({ name, unlocked, shape, size = "md" }: { name: string; unlocked: boolean; shape: string; size?: "sm" | "md" }) {
+export function MedalPatch({ name, unlocked, shape, insignia = "shield", size = "md" }: { name: string; unlocked: boolean; shape: string; insignia?: string; size?: "sm" | "md" }) {
   const clip = shape === "hex" ? "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)" : shape === "diamond" ? "polygon(50% 0,100% 50%,50% 100%,0 50%)" : shape === "plate" ? "polygon(8% 0,92% 0,100% 15%,100% 85%,92% 100%,8% 100%,0 85%,0 15%)" : "polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)";
   const dim = size === "sm" ? "size-14" : "size-24";
   return (
     <div className={cn("relative mx-auto", dim)} aria-label={`${name}${unlocked ? "" : " (bloqueada)"}`}>
       <div className={cn("absolute inset-0", unlocked ? "metal" : "bg-accent")} style={{ clipPath: clip }} />
       <div className={cn("absolute inset-[3px] grid place-items-center", unlocked ? "bg-card" : "bg-secondary")} style={{ clipPath: clip }}>
-        {unlocked ? <span className={cn("font-display font-black text-foreground", size === "sm" ? "text-sm" : "text-xl")}>{name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span> : <Lock className="size-4 text-subtle" />}
+        <div className={cn(size === "sm" ? "size-7" : "size-12", unlocked ? "text-foreground" : "text-subtle opacity-50 grayscale")}><Insignia kind={insignia} /></div>
+        {!unlocked && <Lock className="absolute bottom-[22%] size-3 text-subtle" />}
       </div>
-      {unlocked && <span className="absolute left-1/2 top-[18%] h-[2px] w-1/3 -translate-x-1/2 bg-primary" />}
     </div>
   );
 }
@@ -114,15 +115,15 @@ export function RankingTable({ rows }: { rows: { position: number; name: string;
   );
 }
 
-export function DossierCard({ item, coverUrl, action }: { item: Simulation; coverUrl?: string | null | undefined; action?: ReactNode }) {
+export function DossierCard({ item, coverUrl, action, pending = false }: { item: Simulation; coverUrl?: string | null | undefined; action?: ReactNode; pending?: boolean }) {
   const h = Math.floor(item.minutes / 60), m = item.minutes % 60;
   const done = item.status === "done";
   return (
     <article className="ops-panel group flex flex-col">
       <div className="flex items-center justify-between border-b border-border px-4 py-2.5"><span className="label-ops">C01 // {item.code}</span><span className="label-ops">{item.short}</span></div>
-      <div className="relative aspect-[16/10] overflow-hidden">
+      <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
         {action}
-        <img src={coverUrl || opImages[item.image]} alt="" loading="lazy" width={1024} height={640} className="size-full object-cover opacity-70 grayscale-[35%] transition duration-500 group-hover:scale-[1.02] group-hover:opacity-85" />
+        {!pending && <FadeImg src={coverUrl || opImages[item.image]} />}
         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
         <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-widest text-muted-foreground">{item.phase.toUpperCase()}</span>
       </div>
@@ -144,4 +145,10 @@ export function DossierCard({ item, coverUrl, action }: { item: Simulation; cove
       </div>
     </article>
   );
+}
+
+/** Image that stays invisible until fully loaded, so stale or fallback pictures never flash. */
+export function FadeImg({ src, className }: { src: string; className?: string }) {
+  const [loaded, setLoaded] = useState<string | null>(null);
+  return <img key={src} src={src} alt="" width={1024} height={640} onLoad={() => setLoaded(src)} className={cn("size-full object-cover grayscale-[35%] transition duration-500 group-hover:scale-[1.02]", loaded === src ? "opacity-70 group-hover:opacity-85" : "opacity-0", className)} />;
 }

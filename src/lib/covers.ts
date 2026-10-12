@@ -14,14 +14,30 @@ export async function uploadCover(folder: string, file: File) {
   return path;
 }
 
-/** Resolves storage paths to viewable URLs (bucket is private; reads are allowed by policy). */
-export async function coverUrls(paths: (string | null | undefined)[]) {
+const CACHE_KEY = "c01-cover-urls";
+function readCache(): Record<string, string> {
+  try { return JSON.parse(localStorage.getItem(CACHE_KEY) ?? "{}"); } catch { return {}; }
+}
+
+/** Resolves storage paths to viewable URLs (bucket is private; reads are allowed by policy).
+ * Signed URLs are cached per path so the browser reuses the same image on reload. */
+export async function coverUrls(paths: (string | null | undefined)[], bucket = BUCKET) {
   const list = [...new Set(paths.filter((p): p is string => Boolean(p)))];
   if (!list.length) return {} as Record<string, string>;
-  const { data } = await supabase.storage.from(BUCKET).createSignedUrls(list, YEAR);
+  const cache = typeof window === "undefined" ? {} : readCache();
   const out: Record<string, string> = {};
-  (data ?? []).forEach((row) => { if (row.path && row.signedUrl) out[row.path] = row.signedUrl; });
+  const missing = list.filter((p) => { const hit = cache[`${bucket}/${p}`]; if (hit) out[p] = hit; return !hit; });
+  if (missing.length) {
+    const { data } = await supabase.storage.from(bucket).createSignedUrls(missing, YEAR);
+    (data ?? []).forEach((row) => { if (row.path && row.signedUrl) { out[row.path] = row.signedUrl; cache[`${bucket}/${row.path}`] = row.signedUrl; } });
+    try { localStorage.setItem(CACHE_KEY, JSON.stringify(cache)); } catch { /* storage full */ }
+  }
   return out;
+}
+
+/** Only admins may delete plans, and only institutional ones (personal plans belong to their owner). */
+export function canAdminDeletePlan(plan: { owner_id: string | null }, isAdmin: boolean) {
+  return isAdmin && plan.owner_id === null;
 }
 
 /** Plan cover rule: staff edit institutional plans; owners edit their personal plan. */

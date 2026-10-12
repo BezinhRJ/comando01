@@ -10,6 +10,7 @@ const nav = [
   { to: "/plano-de-missao", label: "Plano de Missão" },
   { to: "/intel", label: "Intel" },
   { to: "/ranking", label: "Ranking" },
+  { to: "/shop", label: "Shop 01" },
 ] as const;
 
 export function PublicHeader({ transparent = false }: { transparent?: boolean }) {
