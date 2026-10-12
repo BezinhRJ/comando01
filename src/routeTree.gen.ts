@@ -18,6 +18,7 @@ import { Route as RankingRouteImport } from './routes/ranking'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SimuladosRouteImport } from './routes/simulados'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedBaseRouteImport } from './routes/_authenticated/base'
 import { Route as AuthenticatedGestaoPlanosRouteImport } from './routes/_authenticated/gestao-planos'
 import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
@@ -71,6 +72,11 @@ const SimuladosRoute = SimuladosRouteImport.update({
   id: '/simulados',
   path: '/simulados',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedBaseRoute = AuthenticatedBaseRouteImport.update({
   id: '/base',
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
+  '/admin': typeof AuthenticatedAdminRoute
   '/base': typeof AuthenticatedBaseRoute
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
@@ -150,6 +157,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
+  '/admin': typeof AuthenticatedAdminRoute
   '/base': typeof AuthenticatedBaseRoute
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
@@ -170,6 +178,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
+  '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/base': typeof AuthenticatedBaseRoute
   '/_authenticated/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/_authenticated/grupos': typeof AuthenticatedGruposRoute
@@ -191,6 +200,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/shop'
     | '/simulados'
+    | '/admin'
     | '/base'
     | '/gestao-planos'
     | '/grupos'
@@ -210,6 +220,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/shop'
     | '/simulados'
+    | '/admin'
     | '/base'
     | '/gestao-planos'
     | '/grupos'
@@ -229,6 +240,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/shop'
     | '/simulados'
+    | '/_authenticated/admin'
     | '/_authenticated/base'
     | '/_authenticated/gestao-planos'
     | '/_authenticated/grupos'
@@ -317,6 +329,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimuladosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/base': {
       id: '/_authenticated/base'
       path: '/base'
@@ -400,6 +419,7 @@ const AuthenticatedPlanoDeMissaoRouteWithChildren =
   )
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedBaseRoute: typeof AuthenticatedBaseRoute
   AuthenticatedGestaoPlanosRoute: typeof AuthenticatedGestaoPlanosRoute
   AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
@@ -409,6 +429,7 @@ interface AuthenticatedRouteRouteChildren {
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedBaseRoute: AuthenticatedBaseRoute,
   AuthenticatedGestaoPlanosRoute: AuthenticatedGestaoPlanosRoute,
   AuthenticatedGruposRoute: AuthenticatedGruposRoute,
