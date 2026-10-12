@@ -29,6 +29,13 @@
       "when": 1791757717857,
       "tag": "0003_covers_and_plan_visibility",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1791845364514,
+      "tag": "0004_admin_panel_shop_phone",
+      "breakpoints": true
     }
   ]
 }

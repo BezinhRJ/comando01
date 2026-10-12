@@ -81,6 +81,7 @@ export type Database = {
           description: string
           display_order: number
           id: string
+          insignia: string
           is_active: boolean
           name: string
         }
@@ -90,6 +91,7 @@ export type Database = {
           description: string
           display_order?: number
           id?: string
+          insignia?: string
           is_active?: boolean
           name: string
         }
@@ -99,6 +101,7 @@ export type Database = {
           description?: string
           display_order?: number
           id?: string
+          insignia?: string
           is_active?: boolean
           name?: string
         }
@@ -469,6 +472,8 @@ export type Database = {
           current_medal: string
           display_name: string
           id: string
+          phone: string | null
+          phone_required: boolean
           public_profile: boolean
           updated_at: string
         }
@@ -479,6 +484,8 @@ export type Database = {
           current_medal?: string
           display_name?: string
           id: string
+          phone?: string | null
+          phone_required?: boolean
           public_profile?: boolean
           updated_at?: string
         }
@@ -489,8 +496,46 @@ export type Database = {
           current_medal?: string
           display_name?: string
           id?: string
+          phone?: string | null
+          phone_required?: boolean
           public_profile?: boolean
           updated_at?: string
+        }
+        Relationships: []
+      }
+      shop_products: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          display_order: number
+          id: string
+          image_path: string | null
+          is_active: boolean
+          name: string
+          price_cents: number
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string
+          display_order?: number
+          id?: string
+          image_path?: string | null
+          is_active?: boolean
+          name: string
+          price_cents?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          display_order?: number
+          id?: string
+          image_path?: string | null
+          is_active?: boolean
+          name?: string
+          price_cents?: number
         }
         Relationships: []
       }
@@ -662,13 +707,16 @@ export type Database = {
           career: string
           code: string
           created_at: string
+          display_order: number
           duration_minutes: number
           id: string
+          image_key: string
           institution: string
           is_free: boolean
           is_published: boolean
           phase: string
           question_count: number
+          short: string
           title: string
         }
         Insert: {
@@ -676,13 +724,16 @@ export type Database = {
           career: string
           code: string
           created_at?: string
+          display_order?: number
           duration_minutes?: number
           id?: string
+          image_key?: string
           institution: string
           is_free?: boolean
           is_published?: boolean
           phase: string
           question_count?: number
+          short?: string
           title: string
         }
         Update: {
@@ -690,13 +741,16 @@ export type Database = {
           career?: string
           code?: string
           created_at?: string
+          display_order?: number
           duration_minutes?: number
           id?: string
+          image_key?: string
           institution?: string
           is_free?: boolean
           is_published?: boolean
           phase?: string
           question_count?: number
+          short?: string
           title?: string
         }
         Relationships: []
