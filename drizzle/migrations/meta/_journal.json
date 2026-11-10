@@ -36,6 +36,13 @@
       "when": 1791845364514,
       "tag": "0004_admin_panel_shop_phone",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794337046792,
+      "tag": "0005_central_inteligencia_fase1",
+      "breakpoints": true
     }
   ]
 }
