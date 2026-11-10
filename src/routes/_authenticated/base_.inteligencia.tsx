@@ -79,7 +79,7 @@ function Central() {
   const create = async (content = "", title = "Novo dossiê", folderId?: string) => {
     if (!userId) return;
     const { data, error } = await supabase.from("cv_notes").insert({ user_id: userId, title, content, folder_id: folderId ?? null }).select(NOTE_COLS).single();
-    if (error) return toast.error(error.message);
+    if (error) { toast.error(error.message); return; }
     setNotes((a) => [data as Note, ...a]); setActiveId(data.id); setDraft(data as Note); setBacklinks([]); setVersions(0);
     void markStep("dossie");
   };
@@ -133,7 +133,7 @@ function Central() {
         </Panel>
 
         {/* Editor */}
-        <Panel code={draft ? `DOSSIÊ // ${draft.code}` : "EDITOR"} title={draft ? undefined : "Central de Inteligência"}>
+        <Panel code={draft ? `DOSSIÊ // ${draft.code}` : "EDITOR"} title={draft ? "" : "Central de Inteligência"}>
           {!draft ? (
             <div>
               <p className="text-sm text-muted-foreground">Crie dossiês, conecte-os com <span className="font-mono text-foreground">[[Título]]</span> e monte seu arquivo de inteligência. Atalhos: <span className="font-mono">Alt+N</span> captura rápida · <span className="font-mono">Ctrl+K</span> busca.</p>

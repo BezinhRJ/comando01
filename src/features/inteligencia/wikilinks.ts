@@ -1,4 +1,4 @@
-export type ParsedLink = { title: string; alias?: string; embed: boolean; module?: string };
+export type ParsedLink = { title: string; alias?: string | undefined; embed: boolean; module?: string | undefined };
 
 const RE = /(!?)\[\[([^\]|]+?)(?:\|([^\]]+))?\]\]/g;
 
