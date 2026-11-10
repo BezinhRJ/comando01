@@ -14,6 +14,429 @@ export type Database = {
   }
   public: {
     Tables: {
+      cv_canvases: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cv_folders: {
+        Row: {
+          created_at: string
+          id: string
+          is_inbox: boolean
+          name: string
+          parent_id: string | null
+          position: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_inbox?: boolean
+          name: string
+          parent_id?: string | null
+          position?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_inbox?: boolean
+          name?: string
+          parent_id?: string | null
+          position?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_folders_parent_id_fkey"
+            columns: ["parent_id"]
+            isOneToOne: false
+            referencedRelation: "cv_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_links: {
+        Row: {
+          created_at: string
+          id: string
+          kind: string
+          source_id: string
+          target_id: string | null
+          target_title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          kind?: string
+          source_id: string
+          target_id?: string | null
+          target_title: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          kind?: string
+          source_id?: string
+          target_id?: string | null
+          target_title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_links_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "cv_notes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cv_links_target_id_fkey"
+            columns: ["target_id"]
+            isOneToOne: false
+            referencedRelation: "cv_notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_module_access: {
+        Row: {
+          created_at: string
+          expires_at: string | null
+          id: string
+          module_id: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          module_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string | null
+          id?: string
+          module_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_module_access_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "cv_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_module_links: {
+        Row: {
+          id: string
+          source_id: string
+          target_id: string | null
+          target_title: string
+        }
+        Insert: {
+          id?: string
+          source_id: string
+          target_id?: string | null
+          target_title: string
+        }
+        Update: {
+          id?: string
+          source_id?: string
+          target_id?: string | null
+          target_title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_module_links_source_id_fkey"
+            columns: ["source_id"]
+            isOneToOne: false
+            referencedRelation: "cv_module_notes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cv_module_links_target_id_fkey"
+            columns: ["target_id"]
+            isOneToOne: false
+            referencedRelation: "cv_module_notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_module_notes: {
+        Row: {
+          code: string
+          content: string
+          id: string
+          module_id: string
+          position: number
+          title: string
+        }
+        Insert: {
+          code: string
+          content?: string
+          id?: string
+          module_id: string
+          position?: number
+          title: string
+        }
+        Update: {
+          code?: string
+          content?: string
+          id?: string
+          module_id?: string
+          position?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_module_notes_module_id_fkey"
+            columns: ["module_id"]
+            isOneToOne: false
+            referencedRelation: "cv_modules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_modules: {
+        Row: {
+          code: string
+          created_at: string
+          description: string
+          id: string
+          is_published: boolean
+          title: string
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          title: string
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          title?: string
+        }
+        Relationships: []
+      }
+      cv_notes: {
+        Row: {
+          board: string | null
+          career: string | null
+          code: string
+          content: string
+          created_at: string
+          folder_id: string | null
+          id: string
+          pinned: boolean
+          properties: Json
+          search: unknown
+          status: string
+          subject: string | null
+          tags: string[]
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          board?: string | null
+          career?: string | null
+          code?: string
+          content?: string
+          created_at?: string
+          folder_id?: string | null
+          id?: string
+          pinned?: boolean
+          properties?: Json
+          search?: unknown
+          status?: string
+          subject?: string | null
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          board?: string | null
+          career?: string | null
+          code?: string
+          content?: string
+          created_at?: string
+          folder_id?: string | null
+          id?: string
+          pinned?: boolean
+          properties?: Json
+          search?: unknown
+          status?: string
+          subject?: string | null
+          tags?: string[]
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_notes_folder_id_fkey"
+            columns: ["folder_id"]
+            isOneToOne: false
+            referencedRelation: "cv_folders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_onboarding: {
+        Row: {
+          completed_at: string | null
+          steps: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          steps?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          steps?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cv_reviews: {
+        Row: {
+          due_on: string
+          ease: number
+          id: string
+          interval_days: number
+          note_id: string
+          repetitions: number
+          user_id: string
+        }
+        Insert: {
+          due_on?: string
+          ease?: number
+          id?: string
+          interval_days?: number
+          note_id: string
+          repetitions?: number
+          user_id: string
+        }
+        Update: {
+          due_on?: string
+          ease?: number
+          id?: string
+          interval_days?: number
+          note_id?: string
+          repetitions?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_reviews_note_id_fkey"
+            columns: ["note_id"]
+            isOneToOne: false
+            referencedRelation: "cv_notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cv_templates: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          name: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      cv_versions: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          note_id: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          note_id: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          note_id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cv_versions_note_id_fkey"
+            columns: ["note_id"]
+            isOneToOne: false
+            referencedRelation: "cv_notes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       group_members: {
         Row: {
           group_id: string
@@ -969,6 +1392,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cv_has_module: { Args: { _module_id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
