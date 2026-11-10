@@ -1,10 +1,11 @@
 import { Link, useNavigate } from "@tanstack/react-router";
-import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, Shield, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X } from "lucide-react";
+import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, Shield, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMyProfile } from "@/lib/my-profile";
 import { Brand, StatusCode } from "./brand";
 import { PhoneGate } from "./phone-gate";
+import { QuickCapture } from "@/features/inteligencia/quick-capture";
 import { Button } from "./ui/button";
 
 const operations = [
@@ -12,6 +13,7 @@ const operations = [
   { to: "/simulados", label: "Simulados", icon: FileText },
   { to: "/plano-de-missao", label: "Plano de missão", icon: Target },
   { to: "/intel", label: "Intel", icon: BookOpenCheck },
+  { to: "/base/inteligencia", label: "Central de Inteligência", icon: Brain },
   { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/grupos", label: "Grupos", icon: Users },
   { to: "/conquistas", label: "Honrarias", icon: Award },
@@ -41,6 +43,7 @@ export function AppShell({ title, code, children }: { title: string; code: strin
         <main className="mx-auto max-w-[1500px] p-5 lg:p-8">{children}</main>
       </div>
       <PhoneGate profile={profile} />
+      <QuickCapture />
       {open && <button aria-label="Fechar menu" className="fixed inset-0 z-40 bg-overlay lg:hidden" onClick={() => setOpen(false)} />}
     </div>
   );
