@@ -168,7 +168,7 @@ function Central() {
                   </div>
                 )}
               </div>
-              <div className="mt-3"><MetricStrip items={[{ label: "Referências", value: String(backlinks.length) }, { label: "Links de saída", value: String((draft.content.match(/\[\[/g) ?? []).length) }, { label: "Palavras", value: String(wordCount(draft.content)) }, { label: "Revisões", value: String(versions) }]} /></div>
+              <div className="mt-3"><MetricStrip items={[{ label: "Refs", value: String(backlinks.length) }, { label: "Saídas", value: String((draft.content.match(/\[\[/g) ?? []).length) }, { label: "Palavras", value: String(wordCount(draft.content)) }, { label: "Revisões", value: String(versions) }]} /></div>
             </div>
           )}
         </Panel>
