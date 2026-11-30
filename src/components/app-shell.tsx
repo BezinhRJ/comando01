@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain, BarChart2 } from "lucide-react";
+import { BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain, BarChart2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMyProfile } from "@/lib/my-profile";
@@ -32,7 +32,6 @@ const operations: NavItem[] = [
   { to: "/base/inteligencia", label: "Central de Inteligência", icon: Brain },
   { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/grupos", label: "Grupos", icon: Users },
-  { to: "/conquistas", label: "Honrarias", icon: Award },
   { to: "/perfil", label: "Perfil", icon: UserRound },
   { to: "/shop", label: "Shop 01", icon: ShoppingBag },
   { to: "/gestao-planos", label: "Gestão de planos", icon: Settings },
