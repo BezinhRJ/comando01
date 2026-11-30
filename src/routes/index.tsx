@@ -5,6 +5,7 @@ import hero from "@/assets/hero-armory.jpg";
 import heroVideo from "@/assets/hero-video.mp4.asset.json";
 import heroVideoMobile from "@/assets/hero-video-mobile.mp4.asset.json";
 import { DossierCard } from "@/components/ops";
+import { C01Divider, StatsCounters, TypewriterTagline } from "@/components/home-fx";
 import { PublicHeader } from "@/components/public-header";
 import { useSimulationCards } from "@/lib/simulation-cards";
 
@@ -60,9 +61,9 @@ function Home() {
         </button>
         <div className="relative mx-auto w-full max-w-[1500px] px-5 pt-24 lg:px-10">
           <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"><span className="h-px w-8 bg-primary" />Preparação tática para carreiras policiais</span>
+            <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"><span className="h-px w-8 bg-primary" />Preparação para carreiras policiais</span>
             <h1 className="mt-6 font-display text-7xl font-black uppercase leading-[0.85] sm:text-8xl lg:text-[10rem]">Comando <span className="text-primary">01</span></h1>
-            <p className="mt-6 font-display text-2xl font-bold uppercase leading-tight tracking-wide sm:text-3xl">Planeje. Treine.<br />Evolua. Conquiste.</p>
+            <TypewriterTagline />
             <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">Simulados, cronogramas e inteligência de desempenho para candidatos às principais carreiras policiais.</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <Link to="/login" search={{ mode: "signup" }} className="group inline-flex items-center gap-3 bg-primary px-6 py-4 font-mono text-xs uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85">Começar agora<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
@@ -72,7 +73,11 @@ function Home() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-[1500px] px-5 py-20 lg:px-10">
+      <StatsCounters />
+
+      <section className="mx-auto max-w-[1500px] py-20">
+        <C01Divider label="Módulos" />
+        <div className="px-5 lg:px-10">
         <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
           {modules.map((m) => (
             <Link key={m.to} to={m.to} className="ops-panel group border-0 border-b border-r p-8 lg:min-h-72">
@@ -83,9 +88,11 @@ function Home() {
             </Link>
           ))}
         </div>
+        </div>
       </section>
 
       <section className="border-t border-border bg-secondary py-20 topo">
+        <C01Divider label="Operações em destaque" />
         <div className="mx-auto max-w-[1500px] px-5 lg:px-10">
           <div className="flex items-end justify-between gap-6">
             <div><span className="label-ops">Arquivo // Operações</span><h2 className="mt-2 font-display text-5xl font-black uppercase">Operações em destaque</h2></div>

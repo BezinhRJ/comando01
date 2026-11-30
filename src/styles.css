@@ -198,3 +198,6 @@
 @utility label-ops {
   font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: var(--subtle);
 }
+
+@keyframes c01-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+@utility c01-blink { animation: c01-blink 0.8s infinite; }
