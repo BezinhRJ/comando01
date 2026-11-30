@@ -78,9 +78,6 @@ function Page() {
         <div>
           <span className="font-mono text-[10px] text-primary">BIBLIOTECA OPERACIONAL // {String(plans.length).padStart(2, "0")} PLANOS</span>
           <h2 className="mt-2 font-display text-4xl font-bold uppercase sm:text-6xl">Escolha seu<br />plano de estudos.</h2>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
-            Selecione a carreira que você busca e ative o cronograma compatível com o cargo — edital verticalizado em missões diárias, agenda e análise de desempenho.
-          </p>
         </div>
         <Button onClick={() => setOpen(true)}><Plus />Novo plano pessoal</Button>
       </div>
