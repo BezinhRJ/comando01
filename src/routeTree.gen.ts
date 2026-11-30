@@ -19,15 +19,17 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SimuladosRouteImport } from './routes/simulados'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedAvatarRouteImport } from './routes/_authenticated/avatar'
 import { Route as AuthenticatedBaseRouteImport } from './routes/_authenticated/base'
 import { Route as AuthenticatedGestaoPlanosRouteImport } from './routes/_authenticated/gestao-planos'
 import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
 import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/intel'
-import { Route as AuthenticatedAvatarRouteImport } from './routes/_authenticated/avatar'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
 import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
+import { Route as AuthenticatedBaseDisciplinasRouteImport } from './routes/_authenticated/base_.disciplinas'
 import { Route as AuthenticatedBaseInteligenciaRouteImport } from './routes/_authenticated/base_.inteligencia'
+import { Route as AuthenticatedBaseQuestoesRouteImport } from './routes/_authenticated/base_.questoes'
 import { Route as AuthenticatedPlanoDeMissaoIndexRouteImport } from './routes/_authenticated/plano-de-missao.index'
 import { Route as AuthenticatedPlanoDeMissaoIdRouteImport } from './routes/_authenticated/plano-de-missao.$id'
 
@@ -80,6 +82,11 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAvatarRoute = AuthenticatedAvatarRouteImport.update({
+  id: '/avatar',
+  path: '/avatar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedBaseRoute = AuthenticatedBaseRouteImport.update({
   id: '/base',
   path: '/base',
@@ -101,11 +108,6 @@ const AuthenticatedIntelRoute = AuthenticatedIntelRouteImport.update({
   path: '/intel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAvatarRoute = AuthenticatedAvatarRouteImport.update({
-  id: '/avatar',
-  path: '/avatar',
-  getParentRoute: () => AuthenticatedRouteRoute,
-} as any)
 const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
@@ -122,10 +124,22 @@ const SimuladosIdRoute = SimuladosIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => SimuladosRoute,
 } as any)
+const AuthenticatedBaseDisciplinasRoute =
+  AuthenticatedBaseDisciplinasRouteImport.update({
+    id: '/base_/disciplinas',
+    path: '/base/disciplinas',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedBaseInteligenciaRoute =
   AuthenticatedBaseInteligenciaRouteImport.update({
     id: '/base_/inteligencia',
     path: '/base/inteligencia',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedBaseQuestoesRoute =
+  AuthenticatedBaseQuestoesRouteImport.update({
+    id: '/base_/questoes',
+    path: '/base/questoes',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedPlanoDeMissaoIndexRoute =
@@ -151,15 +165,17 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
+  '/avatar': typeof AuthenticatedAvatarRoute
   '/base': typeof AuthenticatedBaseRoute
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
-  '/avatar': typeof AuthenticatedAvatarRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/base/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/base/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
+  '/base/questoes': typeof AuthenticatedBaseQuestoesRoute
   '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
   '/plano-de-missao/': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
@@ -180,7 +196,9 @@ export interface FileRoutesByTo {
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/simulados/$id': typeof SimuladosIdRoute
+  '/base/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/base/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
+  '/base/questoes': typeof AuthenticatedBaseQuestoesRoute
   '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
   '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
@@ -204,7 +222,9 @@ export interface FileRoutesById {
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
+  '/_authenticated/base_/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/_authenticated/base_/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
+  '/_authenticated/base_/questoes': typeof AuthenticatedBaseQuestoesRoute
   '/_authenticated/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
   '/_authenticated/plano-de-missao/': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
@@ -228,7 +248,9 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/plano-de-missao'
     | '/simulados/$id'
+    | '/base/disciplinas'
     | '/base/inteligencia'
+    | '/base/questoes'
     | '/plano-de-missao/$id'
     | '/plano-de-missao/'
   fileRoutesByTo: FileRoutesByTo
@@ -249,7 +271,9 @@ export interface FileRouteTypes {
     | '/intel'
     | '/perfil'
     | '/simulados/$id'
+    | '/base/disciplinas'
     | '/base/inteligencia'
+    | '/base/questoes'
     | '/plano-de-missao/$id'
     | '/plano-de-missao'
   id:
@@ -272,7 +296,9 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/_authenticated/plano-de-missao'
     | '/simulados/$id'
+    | '/_authenticated/base_/disciplinas'
     | '/_authenticated/base_/inteligencia'
+    | '/_authenticated/base_/questoes'
     | '/_authenticated/plano-de-missao/$id'
     | '/_authenticated/plano-de-missao/'
   fileRoutesById: FileRoutesById
@@ -361,6 +387,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/avatar': {
+      id: '/_authenticated/avatar'
+      path: '/avatar'
+      fullPath: '/avatar'
+      preLoaderRoute: typeof AuthenticatedAvatarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/base': {
       id: '/_authenticated/base'
       path: '/base'
@@ -389,13 +422,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIntelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/avatar': {
-      id: '/_authenticated/avatar'
-      path: '/avatar'
-      fullPath: '/avatar'
-      preLoaderRoute: typeof AuthenticatedAvatarRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
-    }
     '/_authenticated/perfil': {
       id: '/_authenticated/perfil'
       path: '/perfil'
@@ -417,11 +443,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimuladosIdRouteImport
       parentRoute: typeof SimuladosRoute
     }
+    '/_authenticated/base_/disciplinas': {
+      id: '/_authenticated/base_/disciplinas'
+      path: '/base/disciplinas'
+      fullPath: '/base/disciplinas'
+      preLoaderRoute: typeof AuthenticatedBaseDisciplinasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/base_/inteligencia': {
       id: '/_authenticated/base_/inteligencia'
       path: '/base/inteligencia'
       fullPath: '/base/inteligencia'
       preLoaderRoute: typeof AuthenticatedBaseInteligenciaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/base_/questoes': {
+      id: '/_authenticated/base_/questoes'
+      path: '/base/questoes'
+      fullPath: '/base/questoes'
+      preLoaderRoute: typeof AuthenticatedBaseQuestoesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/plano-de-missao/': {
@@ -466,7 +506,9 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedIntelRoute: typeof AuthenticatedIntelRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
   AuthenticatedPlanoDeMissaoRoute: typeof AuthenticatedPlanoDeMissaoRouteWithChildren
+  AuthenticatedBaseDisciplinasRoute: typeof AuthenticatedBaseDisciplinasRoute
   AuthenticatedBaseInteligenciaRoute: typeof AuthenticatedBaseInteligenciaRoute
+  AuthenticatedBaseQuestoesRoute: typeof AuthenticatedBaseQuestoesRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -478,7 +520,9 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedIntelRoute: AuthenticatedIntelRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
   AuthenticatedPlanoDeMissaoRoute: AuthenticatedPlanoDeMissaoRouteWithChildren,
+  AuthenticatedBaseDisciplinasRoute: AuthenticatedBaseDisciplinasRoute,
   AuthenticatedBaseInteligenciaRoute: AuthenticatedBaseInteligenciaRoute,
+  AuthenticatedBaseQuestoesRoute: AuthenticatedBaseQuestoesRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
