@@ -13,6 +13,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { medals as demoMedals, ranking } from "@/lib/demo-data";
 import type { IntelLevel } from "@/lib/demo-data";
+import { ProfileCard } from "@/components/profile-card";
 
 export const Route = createFileRoute("/_authenticated/base")({
   head: () => ({
@@ -333,12 +334,19 @@ function Base() {
 
       <MetricStrip items={metrics} />
 
+      {/* ── Grid principal ── */}
       <div className="mt-5 grid gap-5 lg:grid-cols-12">
+
+        {/* Perfil do operador */}
+        <div className="lg:col-span-3">
+          <ProfileCard />
+        </div>
+
         {/* Intel Acadêmica */}
         <Panel
           code="C01 // INTEL-01"
           title="Intel acadêmica"
-          className="lg:col-span-8"
+          className="lg:col-span-9"
           action={<Link to="/intel" className="label-ops hover:text-foreground">Abrir →</Link>}
         >
           {liveIntel ? (

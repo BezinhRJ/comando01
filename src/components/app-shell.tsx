@@ -22,10 +22,8 @@ const operations: NavItem[] = [
     label: "Base",
     icon: UserRound,
     children: [
-      { to: "/perfil", label: "Meu Perfil" },
-      { to: "/avatar", label: "Editor de Avatar" },
-      { to: "/conquistas", label: "Honrarias" },
       { to: "/base", label: "Dashboard" },
+      { to: "/avatar", label: "Editor de Avatar" },
       { to: "/base/questoes", label: "Questões" },
       { to: "/base/disciplinas", label: "Disciplinas" },
     ],
