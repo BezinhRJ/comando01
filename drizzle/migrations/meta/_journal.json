@@ -43,6 +43,13 @@
       "when": 1794337046792,
       "tag": "0005_central_inteligencia_fase1",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796066668292,
+      "tag": "0006_tighten_groups_and_covers_read",
+      "breakpoints": true
     }
   ]
 }

@@ -27,12 +27,12 @@ import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
 import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
-import { Route as SimuladosIdProvaRouteImport } from './routes/simulados.$id.prova'
 import { Route as AuthenticatedBaseDisciplinasRouteImport } from './routes/_authenticated/base_.disciplinas'
 import { Route as AuthenticatedBaseInteligenciaRouteImport } from './routes/_authenticated/base_.inteligencia'
 import { Route as AuthenticatedBaseQuestoesRouteImport } from './routes/_authenticated/base_.questoes'
 import { Route as AuthenticatedPlanoDeMissaoIndexRouteImport } from './routes/_authenticated/plano-de-missao.index'
 import { Route as AuthenticatedPlanoDeMissaoIdRouteImport } from './routes/_authenticated/plano-de-missao.$id'
+import { Route as SimuladosIdProvaRouteImport } from './routes/simulados.$id.prova'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -125,11 +125,6 @@ const SimuladosIdRoute = SimuladosIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => SimuladosRoute,
 } as any)
-const SimuladosIdProvaRoute = SimuladosIdProvaRouteImport.update({
-  id: '/prova',
-  path: '/prova',
-  getParentRoute: () => SimuladosIdRoute,
-} as any)
 const AuthenticatedBaseDisciplinasRoute =
   AuthenticatedBaseDisciplinasRouteImport.update({
     id: '/base_/disciplinas',
@@ -160,6 +155,11 @@ const AuthenticatedPlanoDeMissaoIdRoute =
     path: '/$id',
     getParentRoute: () => AuthenticatedPlanoDeMissaoRoute,
   } as any)
+const SimuladosIdProvaRoute = SimuladosIdProvaRouteImport.update({
+  id: '/prova',
+  path: '/prova',
+  getParentRoute: () => SimuladosIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -179,11 +179,11 @@ export interface FileRoutesByFullPath {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRouteWithChildren
-  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/base/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/base/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
   '/base/questoes': typeof AuthenticatedBaseQuestoesRoute
   '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
+  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/plano-de-missao/': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
 export interface FileRoutesByTo {
@@ -203,11 +203,11 @@ export interface FileRoutesByTo {
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/simulados/$id': typeof SimuladosIdRouteWithChildren
-  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/base/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/base/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
   '/base/questoes': typeof AuthenticatedBaseQuestoesRoute
   '/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
+  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
 export interface FileRoutesById {
@@ -230,11 +230,11 @@ export interface FileRoutesById {
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRouteWithChildren
-  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/_authenticated/base_/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/_authenticated/base_/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
   '/_authenticated/base_/questoes': typeof AuthenticatedBaseQuestoesRoute
   '/_authenticated/plano-de-missao/$id': typeof AuthenticatedPlanoDeMissaoIdRoute
+  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/_authenticated/plano-de-missao/': typeof AuthenticatedPlanoDeMissaoIndexRoute
 }
 export interface FileRouteTypes {
@@ -257,11 +257,11 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/plano-de-missao'
     | '/simulados/$id'
-    | '/simulados/$id/prova'
     | '/base/disciplinas'
     | '/base/inteligencia'
     | '/base/questoes'
     | '/plano-de-missao/$id'
+    | '/simulados/$id/prova'
     | '/plano-de-missao/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -281,11 +281,11 @@ export interface FileRouteTypes {
     | '/intel'
     | '/perfil'
     | '/simulados/$id'
-    | '/simulados/$id/prova'
     | '/base/disciplinas'
     | '/base/inteligencia'
     | '/base/questoes'
     | '/plano-de-missao/$id'
+    | '/simulados/$id/prova'
     | '/plano-de-missao'
   id:
     | '__root__'
@@ -307,11 +307,11 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/_authenticated/plano-de-missao'
     | '/simulados/$id'
-    | '/simulados/$id/prova'
     | '/_authenticated/base_/disciplinas'
     | '/_authenticated/base_/inteligencia'
     | '/_authenticated/base_/questoes'
     | '/_authenticated/plano-de-missao/$id'
+    | '/simulados/$id/prova'
     | '/_authenticated/plano-de-missao/'
   fileRoutesById: FileRoutesById
 }
@@ -455,13 +455,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimuladosIdRouteImport
       parentRoute: typeof SimuladosRoute
     }
-    '/simulados/$id/prova': {
-      id: '/simulados/$id/prova'
-      path: '/prova'
-      fullPath: '/simulados/$id/prova'
-      preLoaderRoute: typeof SimuladosIdProvaRouteImport
-      parentRoute: typeof SimuladosIdRoute
-    }
     '/_authenticated/base_/disciplinas': {
       id: '/_authenticated/base_/disciplinas'
       path: '/base/disciplinas'
@@ -496,6 +489,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/plano-de-missao/$id'
       preLoaderRoute: typeof AuthenticatedPlanoDeMissaoIdRouteImport
       parentRoute: typeof AuthenticatedPlanoDeMissaoRoute
+    }
+    '/simulados/$id/prova': {
+      id: '/simulados/$id/prova'
+      path: '/prova'
+      fullPath: '/simulados/$id/prova'
+      preLoaderRoute: typeof SimuladosIdProvaRouteImport
+      parentRoute: typeof SimuladosIdRoute
     }
   }
 }
