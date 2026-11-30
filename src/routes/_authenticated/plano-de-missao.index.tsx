@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronDown, Clock3, LockKeyhole, Plus, Shield, Scale, Building2, Target } from "lucide-react";
+import { ChevronDown, Clock3, LockKeyhole, Plus, Shield, Target } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { NewPlanDialog } from "@/components/mission-plan/plan-dialogs";
@@ -25,32 +25,18 @@ const CAREER_GROUPS = [
     key: "POLICIAL",
     label: "Carreiras Policiais",
     icon: Shield,
-    description: "Delegado, Agente, Oficial, Perito, PRF, PF",
-    categories: ["POLICIAL", "POLICIA", "DELEGADO", "AGENTE", "OFICIAL", "PRF", "PF", "PC", "PM"],
-  },
-  {
-    key: "FISCAL",
-    label: "Carreiras Fiscais",
-    icon: Scale,
-    description: "Receita Federal, SEFAZ, Auditoria, Fiscal Tributário",
-    categories: ["FISCAL", "RECEITA", "SEFAZ", "AUDITORIA", "TRIBUTARIO"],
-  },
-  {
-    key: "TRIBUNAL",
-    label: "Tribunais",
-    icon: Building2,
-    description: "TJ, TRF, TRT, TRE, STJ, CNJ, Escrevente",
-    categories: ["TRIBUNAL", "TJ", "TRF", "TRT", "TRE", "STJ", "ESCREVENTE", "CARTORIO"],
+    description: "Delegado, Agente, Oficial, Perito, PRF, PF, PC, PM",
+    categories: ["POLICIAL", "POLICIA", "DELEGADO", "AGENTE", "OFICIAL", "PRF", "PF", "PC", "PM", "MAGISTRATURA"],
   },
 ] as const;
 
 function groupPlans(plans: PlanView[]) {
-  const grouped: Record<string, PlanView[]> = { POLICIAL: [], FISCAL: [], TRIBUNAL: [], OUTROS: [] };
+  const grouped: Record<string, PlanView[]> = { POLICIAL: [] };
   for (const plan of plans) {
     const cat = (plan.category ?? "").toUpperCase();
     const group = CAREER_GROUPS.find((g) => g.categories.some((c) => cat.includes(c)));
     if (group) grouped[group.key].push(plan);
-    else grouped["OUTROS"].push(plan);
+    // planos que não batem com nenhum grupo não aparecem na listagem institucional
   }
   return grouped;
 }
