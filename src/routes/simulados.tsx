@@ -27,7 +27,7 @@ function Page() {
       <PublicHeader />
       <main className="mx-auto min-h-screen max-w-[1500px] px-5 pb-20 pt-28 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6 border-b border-border pb-8">
-          <div><span className="label-ops">C01 // OPS · Arquivo</span><h1 className="mt-2 font-display text-5xl font-black uppercase sm:text-6xl">Operações simuladas</h1><p className="mt-2 font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">Treine como será cobrado.</p></div>
+          <div><span className="label-ops">C01 // OPS · Arquivo</span><h1 className="mt-2 font-display text-5xl font-black uppercase sm:text-6xl">Operações simuladas</h1><p className="mt-2 font-mono text-xs uppercase tracking-[0.2em]"><span className="text-muted-foreground">Treine como </span><span className="text-primary">será cobrado.</span></p></div>
           <DemoTag />
         </div>
         <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
