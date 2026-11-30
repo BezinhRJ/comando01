@@ -17,19 +17,12 @@ type NavItem = {
 
 const operations: NavItem[] = [
   {
-    to: "/perfil",
-    label: "Perfil",
+    to: "/base",
+    label: "Base",
     icon: UserRound,
     children: [
       { to: "/perfil", label: "Meu Perfil" },
       { to: "/conquistas", label: "Honrarias" },
-    ],
-  },
-  {
-    to: "/base",
-    label: "Base",
-    icon: LayoutDashboard,
-    children: [
       { to: "/base", label: "Dashboard" },
       { to: "/base/questoes", label: "Questões" },
       { to: "/base/disciplinas", label: "Disciplinas" },
