@@ -3,9 +3,9 @@ import { Menu, Search, UserRound, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Brand } from "./brand";
+import { supabase } from "@/integrations/supabase/client";
 
-const nav = [
-  { to: "/", label: "Início" },
+const baseNav = [
   { to: "/simulados", label: "Simulados" },
   { to: "/plano-de-missao", label: "Plano de Missão" },
   { to: "/intel", label: "Intel" },
@@ -16,12 +16,27 @@ const nav = [
 export function PublicHeader({ transparent = false }: { transparent?: boolean }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(false);
+
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 24);
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
+
+  useEffect(() => {
+    void supabase.auth.getUser().then(({ data }) => setLoggedIn(!!data.user));
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => setLoggedIn(!!session));
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  const homeItem = loggedIn
+    ? { to: "/base" as const, label: "Início" }
+    : { to: "/" as const, label: "Início" };
+
+  const nav = [homeItem, ...baseNav];
   const solid = !transparent || scrolled || open;
+
   return (
     <header className={cn("fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300", solid ? "border-border bg-background/80 backdrop-blur-xl" : "border-transparent bg-transparent")}>
       <div className="mx-auto flex h-16 max-w-[1500px] items-center justify-between gap-6 px-5 lg:px-10">
@@ -41,8 +56,8 @@ export function PublicHeader({ transparent = false }: { transparent?: boolean })
       {open && (
         <div className="border-t border-border bg-background px-5 pb-6 lg:hidden">
           {nav.map((item) => <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="block border-b border-border py-4 font-mono text-xs uppercase tracking-widest">{item.label}</Link>)}
-          <Link to="/perfil" onClick={() => setOpen(false)} className="block border-b border-border py-4 font-mono text-xs uppercase tracking-widest">Perfil</Link>
-          <Link to="/base" onClick={() => setOpen(false)} className="mt-5 block border border-primary py-3 text-center font-mono text-xs uppercase tracking-widest">Entrar / Área do operador</Link>
+          {!loggedIn && <Link to="/perfil" onClick={() => setOpen(false)} className="block border-b border-border py-4 font-mono text-xs uppercase tracking-widest">Perfil</Link>}
+          {!loggedIn && <Link to="/base" onClick={() => setOpen(false)} className="mt-5 block border border-primary py-3 text-center font-mono text-xs uppercase tracking-widest">Entrar / Área do operador</Link>}
         </div>
       )}
     </header>
