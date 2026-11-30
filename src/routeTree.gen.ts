@@ -23,6 +23,7 @@ import { Route as AuthenticatedBaseRouteImport } from './routes/_authenticated/b
 import { Route as AuthenticatedGestaoPlanosRouteImport } from './routes/_authenticated/gestao-planos'
 import { Route as AuthenticatedGruposRouteImport } from './routes/_authenticated/grupos'
 import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/intel'
+import { Route as AuthenticatedAvatarRouteImport } from './routes/_authenticated/avatar'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
 import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
@@ -100,6 +101,11 @@ const AuthenticatedIntelRoute = AuthenticatedIntelRouteImport.update({
   path: '/intel',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAvatarRoute = AuthenticatedAvatarRouteImport.update({
+  id: '/avatar',
+  path: '/avatar',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
@@ -149,6 +155,7 @@ export interface FileRoutesByFullPath {
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
+  '/avatar': typeof AuthenticatedAvatarRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
   '/simulados/$id': typeof SimuladosIdRoute
@@ -166,6 +173,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
   '/admin': typeof AuthenticatedAdminRoute
+  '/avatar': typeof AuthenticatedAvatarRoute
   '/base': typeof AuthenticatedBaseRoute
   '/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/grupos': typeof AuthenticatedGruposRoute
@@ -188,6 +196,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/simulados': typeof SimuladosRouteWithChildren
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
+  '/_authenticated/avatar': typeof AuthenticatedAvatarRoute
   '/_authenticated/base': typeof AuthenticatedBaseRoute
   '/_authenticated/gestao-planos': typeof AuthenticatedGestaoPlanosRoute
   '/_authenticated/grupos': typeof AuthenticatedGruposRoute
@@ -211,6 +220,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/simulados'
     | '/admin'
+    | '/avatar'
     | '/base'
     | '/gestao-planos'
     | '/grupos'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/simulados'
     | '/admin'
+    | '/avatar'
     | '/base'
     | '/gestao-planos'
     | '/grupos'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/simulados'
     | '/_authenticated/admin'
+    | '/_authenticated/avatar'
     | '/_authenticated/base'
     | '/_authenticated/gestao-planos'
     | '/_authenticated/grupos'
@@ -377,6 +389,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIntelRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/avatar': {
+      id: '/_authenticated/avatar'
+      path: '/avatar'
+      fullPath: '/avatar'
+      preLoaderRoute: typeof AuthenticatedAvatarRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/perfil': {
       id: '/_authenticated/perfil'
       path: '/perfil'
@@ -440,6 +459,7 @@ const AuthenticatedPlanoDeMissaoRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
+  AuthenticatedAvatarRoute: typeof AuthenticatedAvatarRoute
   AuthenticatedBaseRoute: typeof AuthenticatedBaseRoute
   AuthenticatedGestaoPlanosRoute: typeof AuthenticatedGestaoPlanosRoute
   AuthenticatedGruposRoute: typeof AuthenticatedGruposRoute
@@ -451,6 +471,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
+  AuthenticatedAvatarRoute: AuthenticatedAvatarRoute,
   AuthenticatedBaseRoute: AuthenticatedBaseRoute,
   AuthenticatedGestaoPlanosRoute: AuthenticatedGestaoPlanosRoute,
   AuthenticatedGruposRoute: AuthenticatedGruposRoute,
