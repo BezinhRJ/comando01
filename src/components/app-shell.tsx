@@ -7,6 +7,7 @@ import { Brand, StatusCode } from "./brand";
 import { PhoneGate } from "./phone-gate";
 import { QuickCapture } from "@/features/inteligencia/quick-capture";
 import { Button } from "./ui/button";
+import { PapiroDrawer } from "./papiro/papiro-drawer";
 
 type NavItem = {
   to: string;
@@ -107,6 +108,7 @@ export function AppShell({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+  const [papiroOpen, setPapiroOpen] = useState(false);
   const navigate = useNavigate();
   const profile = useMyProfile();
 
@@ -148,7 +150,19 @@ export function AppShell({
           </div>
         </div>
 
-        <nav className="mt-4 flex-1 overflow-y-auto space-y-0.5 px-2" aria-label="Operações">
+        {/* PAPIRO — Registrador de Estudos */}
+        <div className="mx-5 mt-4 mb-2">
+          <button
+            onClick={() => { setPapiroOpen(true); closeMenu(); }}
+            className="group w-full flex items-center gap-3 border border-primary/40 bg-primary/5 px-4 py-3 font-display font-bold uppercase tracking-widest text-primary hover:bg-primary/10 hover:border-primary transition-all"
+          >
+            <span className="text-base leading-none">💀</span>
+            <span className="text-sm">PAPIRO</span>
+            <span className="ml-auto font-mono text-[9px] text-primary/60 group-hover:text-primary transition-colors">REGISTRADOR</span>
+          </button>
+        </div>
+
+        <nav className="flex-1 overflow-y-auto space-y-0.5 px-2" aria-label="Operações">
           {items.map((item) => (
             <NavLink key={item.to} item={item} onClose={closeMenu} />
           ))}
@@ -207,6 +221,7 @@ export function AppShell({
 
       <PhoneGate profile={profile} />
       <QuickCapture />
+      <PapiroDrawer open={papiroOpen} onClose={() => setPapiroOpen(false)} />
 
       {/* Mobile overlay */}
       {open && (
