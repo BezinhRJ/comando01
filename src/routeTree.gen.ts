@@ -27,6 +27,7 @@ import { Route as AuthenticatedIntelRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AuthenticatedPlanoDeMissaoRouteImport } from './routes/_authenticated/plano-de-missao'
 import { Route as SimuladosIdRouteImport } from './routes/simulados.$id'
+import { Route as SimuladosIdProvaRouteImport } from './routes/simulados.$id.prova'
 import { Route as AuthenticatedBaseDisciplinasRouteImport } from './routes/_authenticated/base_.disciplinas'
 import { Route as AuthenticatedBaseInteligenciaRouteImport } from './routes/_authenticated/base_.inteligencia'
 import { Route as AuthenticatedBaseQuestoesRouteImport } from './routes/_authenticated/base_.questoes'
@@ -124,6 +125,11 @@ const SimuladosIdRoute = SimuladosIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => SimuladosRoute,
 } as any)
+const SimuladosIdProvaRoute = SimuladosIdProvaRouteImport.update({
+  id: '/prova',
+  path: '/prova',
+  getParentRoute: () => SimuladosIdRoute,
+} as any)
 const AuthenticatedBaseDisciplinasRoute =
   AuthenticatedBaseDisciplinasRouteImport.update({
     id: '/base_/disciplinas',
@@ -172,7 +178,8 @@ export interface FileRoutesByFullPath {
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
-  '/simulados/$id': typeof SimuladosIdRoute
+  '/simulados/$id': typeof SimuladosIdRouteWithChildren
+  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/base/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/base/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
   '/base/questoes': typeof AuthenticatedBaseQuestoesRoute
@@ -195,7 +202,8 @@ export interface FileRoutesByTo {
   '/grupos': typeof AuthenticatedGruposRoute
   '/intel': typeof AuthenticatedIntelRoute
   '/perfil': typeof AuthenticatedPerfilRoute
-  '/simulados/$id': typeof SimuladosIdRoute
+  '/simulados/$id': typeof SimuladosIdRouteWithChildren
+  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/base/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/base/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
   '/base/questoes': typeof AuthenticatedBaseQuestoesRoute
@@ -221,7 +229,8 @@ export interface FileRoutesById {
   '/_authenticated/intel': typeof AuthenticatedIntelRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/_authenticated/plano-de-missao': typeof AuthenticatedPlanoDeMissaoRouteWithChildren
-  '/simulados/$id': typeof SimuladosIdRoute
+  '/simulados/$id': typeof SimuladosIdRouteWithChildren
+  '/simulados/$id/prova': typeof SimuladosIdProvaRoute
   '/_authenticated/base_/disciplinas': typeof AuthenticatedBaseDisciplinasRoute
   '/_authenticated/base_/inteligencia': typeof AuthenticatedBaseInteligenciaRoute
   '/_authenticated/base_/questoes': typeof AuthenticatedBaseQuestoesRoute
@@ -248,6 +257,7 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/plano-de-missao'
     | '/simulados/$id'
+    | '/simulados/$id/prova'
     | '/base/disciplinas'
     | '/base/inteligencia'
     | '/base/questoes'
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/intel'
     | '/perfil'
     | '/simulados/$id'
+    | '/simulados/$id/prova'
     | '/base/disciplinas'
     | '/base/inteligencia'
     | '/base/questoes'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/_authenticated/plano-de-missao'
     | '/simulados/$id'
+    | '/simulados/$id/prova'
     | '/_authenticated/base_/disciplinas'
     | '/_authenticated/base_/inteligencia'
     | '/_authenticated/base_/questoes'
@@ -443,6 +455,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SimuladosIdRouteImport
       parentRoute: typeof SimuladosRoute
     }
+    '/simulados/$id/prova': {
+      id: '/simulados/$id/prova'
+      path: '/prova'
+      fullPath: '/simulados/$id/prova'
+      preLoaderRoute: typeof SimuladosIdProvaRouteImport
+      parentRoute: typeof SimuladosIdRoute
+    }
     '/_authenticated/base_/disciplinas': {
       id: '/_authenticated/base_/disciplinas'
       path: '/base/disciplinas'
@@ -528,12 +547,24 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface SimuladosIdRouteChildren {
+  SimuladosIdProvaRoute: typeof SimuladosIdProvaRoute
+}
+
+const SimuladosIdRouteChildren: SimuladosIdRouteChildren = {
+  SimuladosIdProvaRoute: SimuladosIdProvaRoute,
+}
+
+const SimuladosIdRouteWithChildren = SimuladosIdRoute._addFileChildren(
+  SimuladosIdRouteChildren,
+)
+
 interface SimuladosRouteChildren {
-  SimuladosIdRoute: typeof SimuladosIdRoute
+  SimuladosIdRoute: typeof SimuladosIdRouteWithChildren
 }
 
 const SimuladosRouteChildren: SimuladosRouteChildren = {
-  SimuladosIdRoute: SimuladosIdRoute,
+  SimuladosIdRoute: SimuladosIdRouteWithChildren,
 }
 
 const SimuladosRouteWithChildren = SimuladosRoute._addFileChildren(
