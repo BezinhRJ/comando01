@@ -47,27 +47,27 @@ function Home() {
     <div className="bg-background text-foreground">
       <PublicHeader transparent />
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <video ref={setVideoRef} poster={hero} autoPlay loop muted playsInline preload="auto" className="absolute inset-0 size-full object-cover object-[70%_center]">
+        <video ref={setVideoRef} poster={hero} autoPlay loop muted playsInline preload="auto" className="absolute inset-0 size-full object-cover object-[70%_center] sm:object-[70%_center] object-[80%_center]">
           <source src={heroVideoMobile.url} type="video/mp4" media="(max-width: 768px)" />
           <source src={heroVideo.url} type="video/mp4" />
         </video>
-        <div className="absolute inset-0 bg-background/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/75 to-transparent" />
+        <div className="absolute inset-0 bg-background/40 sm:bg-background/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent sm:via-background/75" />
         <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-background to-transparent" />
         <div className="absolute inset-0 tactical-grid opacity-[0.25]" />
         <div className="pointer-events-none absolute right-6 top-24 hidden text-right font-mono text-[10px] leading-5 tracking-widest text-subtle lg:block">22°54'S 43°10'W<br />SETOR 01 · ARMORY<br />SYS ONLINE</div>
-        <button type="button" onClick={toggleSound} aria-label={muted ? "Ativar som do vídeo" : "Desativar som do vídeo"} className="absolute bottom-6 right-6 z-10 flex size-11 items-center justify-center border border-foreground/25 bg-background/60 text-foreground backdrop-blur transition-colors hover:border-foreground">
+        <button type="button" onClick={toggleSound} aria-label={muted ? "Ativar som do vídeo" : "Desativar som do vídeo"} className="absolute bottom-6 right-6 z-10 flex size-10 items-center justify-center border border-foreground/25 bg-background/60 text-foreground backdrop-blur transition-colors hover:border-foreground">
           {muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}
         </button>
-        <div className="relative mx-auto w-full max-w-[1500px] px-5 pt-24 lg:px-10">
+        <div className="relative mx-auto w-full max-w-[1500px] px-5 pt-24 pb-16 lg:px-10">
           <div className="max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">
-            <span className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"><span className="h-px w-8 bg-primary" />Preparação para carreiras policiais</span>
-            <h1 className="mt-6 font-display text-7xl font-black uppercase leading-[0.85] sm:text-8xl lg:text-[10rem]">Comando <span className="text-primary">01</span></h1>
+            <span className="flex items-center gap-3 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-muted-foreground"><span className="h-px w-6 sm:w-8 bg-primary" />Preparação para carreiras policiais</span>
+            <h1 className="mt-4 sm:mt-6 font-display text-[3.5rem] sm:text-7xl sm:text-8xl lg:text-[10rem] font-black uppercase leading-[0.85]">Comando <span className="text-primary">01</span></h1>
             <TypewriterTagline />
-            <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground">Simulados, cronogramas e inteligência de desempenho para candidatos às principais carreiras policiais.</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/login" search={{ mode: "signup" }} className="group inline-flex items-center gap-3 bg-primary px-6 py-4 font-mono text-xs uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85">Começar agora<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
-              <Link to="/simulados" className="inline-flex items-center border border-foreground/25 px-6 py-4 font-mono text-xs uppercase tracking-[0.18em] transition-colors hover:border-foreground">Conhecer a plataforma</Link>
+            <p className="mt-4 sm:mt-6 max-w-lg text-sm sm:text-base leading-7 text-muted-foreground">Simulados, cronogramas e inteligência de desempenho para candidatos às principais carreiras policiais.</p>
+            <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row flex-wrap gap-3">
+              <Link to="/login" search={{ mode: "signup" }} className="group inline-flex items-center justify-center gap-3 bg-primary px-6 py-4 font-mono text-xs uppercase tracking-[0.18em] text-primary-foreground transition-colors hover:bg-primary/85">Começar agora<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" /></Link>
+              <Link to="/simulados" className="inline-flex items-center justify-center border border-foreground/25 px-6 py-4 font-mono text-xs uppercase tracking-[0.18em] transition-colors hover:border-foreground">Conhecer a plataforma</Link>
             </div>
           </div>
         </div>
@@ -78,13 +78,13 @@ function Home() {
       <section className="mx-auto max-w-[1500px] py-20">
         <C01Divider label="Módulos" />
         <div className="px-5 lg:px-10">
-        <div className="grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid border-l border-t border-border grid-cols-2 lg:grid-cols-4">
           {modules.map((m) => (
-            <Link key={m.to} to={m.to} className="ops-panel group border-0 border-b border-r p-8 lg:min-h-72">
+            <Link key={m.to} to={m.to} className="ops-panel group border-0 border-b border-r p-5 sm:p-8 lg:min-h-72">
               <span className="label-ops">{m.code}</span>
-              <h2 className="mt-16 font-display text-3xl font-extrabold uppercase">{m.title}</h2>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{m.copy}</p>
-              <ArrowRight className="mt-8 size-5 text-subtle transition-all group-hover:translate-x-1.5 group-hover:text-primary" />
+              <h2 className="mt-8 sm:mt-16 font-display text-xl sm:text-3xl font-extrabold uppercase">{m.title}</h2>
+              <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-6 text-muted-foreground">{m.copy}</p>
+              <ArrowRight className="mt-5 sm:mt-8 size-4 sm:size-5 text-subtle transition-all group-hover:translate-x-1.5 group-hover:text-primary" />
             </Link>
           ))}
         </div>
@@ -95,10 +95,11 @@ function Home() {
         <C01Divider label="Operações em destaque" />
         <div className="mx-auto max-w-[1500px] px-5 lg:px-10">
           <div className="flex items-end justify-between gap-6">
-            <div><span className="label-ops">Arquivo // Operações</span><h2 className="mt-2 font-display text-5xl font-black uppercase">Operações em destaque</h2></div>
+            <div><span className="label-ops">Arquivo // Operações</span><h2 className="mt-2 font-display text-3xl sm:text-5xl font-black uppercase">Operações em destaque</h2></div>
             <Link to="/simulados" className="hidden font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground sm:block">Ver todas →</Link>
           </div>
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{sims.items.slice(0, 4).map((s) => <DossierCard key={s.id} item={s} coverUrl={sims.covers[s.id]} pending={!sims.ready} />)}</div>
+          <div className="mt-8 sm:mt-10 grid gap-4 grid-cols-2 lg:grid-cols-4">{sims.items.slice(0, 4).map((s) => <DossierCard key={s.id} item={s} coverUrl={sims.covers[s.id]} pending={!sims.ready} />)}</div>
+          <Link to="/simulados" className="mt-6 flex justify-center font-mono text-[11px] uppercase tracking-widest text-muted-foreground hover:text-foreground sm:hidden">Ver todas →</Link>
         </div>
       </section>
 
