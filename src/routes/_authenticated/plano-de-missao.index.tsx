@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ChevronDown, Clock3, LockKeyhole, Plus, Shield, Target } from "lucide-react";
+import { ChevronDown, Clock3, LockKeyhole, Plus, Shield, Target, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import { NewPlanDialog } from "@/components/mission-plan/plan-dialogs";
@@ -256,6 +256,22 @@ function PlanMissionsPreview({ plan, userId, isStaff, onChange }: { plan: PlanVi
 /** Card compacto para planos em operação / pessoais */
 function ActivePlanCard({ plan, userId, isStaff, onChange }: { plan: PlanView; userId: string; isStaff: boolean; onChange: () => void }) {
   const pct = plan.missionCount ? Math.round((plan.completedCount / plan.missionCount) * 100) : 0;
+  const [removing, setRemoving] = useState(false);
+
+  async function removePlan() {
+    if (!confirm(`Remover o plano "${plan.title}"? Seu progresso de estudo será mantido.`)) return;
+    setRemoving(true);
+    // Desativa a activation — mantém mission_progress intacto
+    const { error } = await supabase
+      .from("plan_activations")
+      .update({ active: false })
+      .eq("user_id", userId)
+      .eq("plan_id", plan.id);
+    setRemoving(false);
+    if (error) toast.error(error.message);
+    else { toast.success("Plano removido. Seu progresso foi mantido."); onChange(); }
+  }
+
   return (
     <article className="group overflow-hidden border border-border bg-card transition-colors hover:border-primary/60">
       <div className="relative aspect-[16/8] overflow-hidden border-b border-border bg-background">
@@ -292,6 +308,16 @@ function ActivePlanCard({ plan, userId, isStaff, onChange }: { plan: PlanView; u
             {plan.hasAccess ? plan.activation?.active ? "Continuar operação" : "Abrir plano" : "Ver condições"}
           </Link>
         </Button>
+        {/* Remover plano — mantém progresso */}
+        <button
+          type="button"
+          onClick={() => void removePlan()}
+          disabled={removing}
+          className="mt-3 flex w-full items-center justify-center gap-1.5 font-mono text-[9px] uppercase tracking-widest text-zinc-600 transition-colors hover:text-red-400"
+        >
+          <Trash2 className="size-3" />
+          {removing ? "Removendo…" : "Remover plano pessoal"}
+        </button>
       </div>
     </article>
   );
