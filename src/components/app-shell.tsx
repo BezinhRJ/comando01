@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain, BarChart2 } from "lucide-react";
+import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain, BarChart2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMyProfile } from "@/lib/my-profile";
@@ -17,6 +17,15 @@ type NavItem = {
 
 const operations: NavItem[] = [
   {
+    to: "/perfil",
+    label: "Perfil",
+    icon: UserRound,
+    children: [
+      { to: "/perfil", label: "Meu Perfil" },
+      { to: "/conquistas", label: "Honrarias" },
+    ],
+  },
+  {
     to: "/base",
     label: "Base",
     icon: LayoutDashboard,
@@ -32,7 +41,6 @@ const operations: NavItem[] = [
   { to: "/base/inteligencia", label: "Central de Inteligência", icon: Brain },
   { to: "/ranking", label: "Ranking", icon: Trophy },
   { to: "/grupos", label: "Grupos", icon: Users },
-  { to: "/perfil", label: "Perfil", icon: UserRound },
   { to: "/shop", label: "Shop 01", icon: ShoppingBag },
   { to: "/gestao-planos", label: "Gestão de planos", icon: Settings },
 ];
@@ -40,10 +48,11 @@ const operations: NavItem[] = [
 function NavLink({ item, onClose }: { item: NavItem; onClose: () => void }) {
   const { location } = useRouterState();
   const pathname = location.pathname;
+  const childRoutes = item.children?.map((c) => c.to) ?? [];
   const isActive =
-    item.to === "/base"
-      ? pathname === "/base" || pathname.startsWith("/base/")
-      : pathname === item.to || pathname.startsWith(item.to + "/");
+    pathname === item.to ||
+    pathname.startsWith(item.to + "/") ||
+    childRoutes.some((r) => pathname === r || pathname.startsWith(r + "/"));
   const [expanded, setExpanded] = useState(isActive);
 
   useEffect(() => {
