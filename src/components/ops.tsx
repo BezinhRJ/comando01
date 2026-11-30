@@ -128,8 +128,8 @@ export function DossierCard({ item, coverUrl, action, pending = false }: { item:
         <span className="absolute bottom-3 left-4 font-mono text-[10px] tracking-widest text-muted-foreground">{item.phase.toUpperCase()}</span>
       </div>
       <div className="flex flex-1 flex-col p-4">
-        <span className="label-ops">{item.institution}</span>
-        <h3 className="mt-1 font-display text-2xl font-extrabold uppercase leading-none">{item.career}</h3>
+        <h3 className="font-display text-2xl font-extrabold uppercase leading-none">{item.institution}</h3>
+        <span className="mt-1 label-ops">{item.career}</span>
         <dl className="mt-4 grid grid-cols-3 border-y border-border py-3 text-xs opacity-80 transition-opacity group-hover:opacity-100">
           <div><dt className="label-ops">Banca</dt><dd className="mt-1 font-mono uppercase">{item.board}</dd></div>
           <div><dt className="label-ops">Questões</dt><dd className="mt-1 font-mono">{item.questions}</dd></div>
