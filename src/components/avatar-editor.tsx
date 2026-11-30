@@ -172,14 +172,8 @@ export function AvatarEditor() {
                 key={w.id}
                 title={w.label}
                 onClick={() => toast.info(`${w.label} — apenas visual no inventário`)}
-                className="flex items-center gap-1.5 rounded border border-border bg-background p-1 hover:border-primary/50 transition-colors"
+                className="flex items-center gap-2 rounded border border-border bg-background px-2 py-1.5 hover:border-primary/50 transition-colors"
               >
-                <img
-                  src={w.url}
-                  alt={w.label}
-                  style={{ imageRendering: "pixelated", height: 20 }}
-                  loading="lazy"
-                />
                 <span className="font-mono text-[9px] text-muted-foreground truncate">{w.label}</span>
               </button>
             ))}
