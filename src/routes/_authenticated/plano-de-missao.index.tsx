@@ -35,7 +35,7 @@ function groupPlans(plans: PlanView[]) {
   for (const plan of plans) {
     const cat = (plan.category ?? "").toUpperCase();
     const group = CAREER_GROUPS.find((g) => g.categories.some((c) => cat.includes(c)));
-    if (group) grouped[group.key].push(plan);
+    if (group) grouped[group.key]?.push(plan);
     // planos que não batem com nenhum grupo não aparecem na listagem institucional
   }
   return grouped;

@@ -316,7 +316,7 @@ function Disciplinas() {
       }
 
       // Função que agrega sessions de um filtro em SubjectStats[]
-      function aggregate(filteredSessions: typeof sessions): SubjectStats[] {
+      function aggregate(filteredSessions: NonNullable<typeof sessions>): SubjectStats[] {
         // subject -> { stats, topics: Map<missionId, TopicStats> }
         const bySubject = new Map<
           string,

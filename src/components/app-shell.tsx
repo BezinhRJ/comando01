@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain, BarChart2 } from "lucide-react";
+import { Award, BookOpenCheck, ChevronRight, FileText, LayoutDashboard, LogOut, Menu, Settings, Shield, ShieldCheck, ShoppingBag, Target, Trophy, UserRound, Users, X, Brain, BarChart2 } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useMyProfile } from "@/lib/my-profile";

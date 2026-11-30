@@ -4,7 +4,7 @@
  * para os sprites no Supabase Storage.
  */
 
-const STORAGE_BASE = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/public/avatares`;
+const STORAGE_BASE = `${import.meta.env['VITE_SUPABASE_URL']}/storage/v1/object/public/avatares`;
 
 export const AVATAR_STORAGE_BASE = STORAGE_BASE;
 
