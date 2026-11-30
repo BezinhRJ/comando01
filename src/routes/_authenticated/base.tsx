@@ -1,19 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AlertTriangle, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { AppShell } from "@/components/app-shell";
 import {
-  IntelBars,
   MedalPatch,
   MetricStrip,
   Panel,
-  Sparkline,
   StatusDot,
 } from "@/components/ops";
 import { supabase } from "@/integrations/supabase/client";
 import { medals as demoMedals, ranking } from "@/lib/demo-data";
-import type { IntelLevel } from "@/lib/demo-data";
 import { ProfileCard } from "@/components/profile-card";
+import { IntelAcademica } from "@/components/intel-academica";
 
 export const Route = createFileRoute("/_authenticated/base")({
   head: () => ({
@@ -34,13 +32,6 @@ function greeting() {
   return h < 12 ? "Bom dia" : h < 18 ? "Boa tarde" : "Boa noite";
 }
 
-function intelLevel(value: number): IntelLevel {
-  if (value < 50) return "CRÍTICO";
-  if (value < 60) return "ATENÇÃO";
-  if (value < 75) return "ESTÁVEL";
-  return "BOM";
-}
-
 type MissionRow = {
   id: string;
   code: string;
@@ -58,8 +49,6 @@ type RecentOp = {
   position: number;
 };
 
-type IntelRow = { subject: string; value: number; level: IntelLevel };
-
 function Base() {
   const [name, setName] = useState("Operador");
   const [currentMedal, setCurrentMedal] = useState("Bravura");
@@ -71,8 +60,6 @@ function Base() {
     { label: "Ranking", value: "—" },
     { label: "Medalha atual", value: "—" },
   ]);
-  const [intel, setIntel] = useState<IntelRow[]>([]);
-  const [evolution, setEvolution] = useState<number[]>([]);
   const [currentMission, setCurrentMission] = useState<MissionRow | null>(null);
   const [currentMissionProgress, setCurrentMissionProgress] = useState(0);
   const [nextMissions, setNextMissions] = useState<MissionRow[]>([]);
@@ -117,16 +104,6 @@ function Base() {
         0,
       ) ?? 0;
 
-      // Evolução — últimas 8 operações (accuracy por simulado)
-      const evoValues = (attempts ?? [])
-        .slice(0, 8)
-        .reverse()
-        .map((a) => {
-          const answered = a.correct_count + a.incorrect_count;
-          return answered > 0 ? Math.round((a.correct_count / answered) * 100) : 0;
-        });
-      setEvolution(evoValues.length > 0 ? evoValues : []);
-
       // Últimas 4 operações
       const last4 = (attempts ?? []).slice(0, 4);
       if (last4.length > 0) {
@@ -156,44 +133,6 @@ function Base() {
             };
           }),
         );
-      }
-
-      // ── Intel por disciplina (study_sessions) ───────────────
-      const { data: sessions } = await supabase
-        .from("study_sessions")
-        .select("correct_answers, questions, mission_id")
-        .eq("user_id", uid);
-
-      if (sessions && sessions.length > 0) {
-        // Buscar subject_id das missões
-        const missionIds = [...new Set(sessions.map((s) => s.mission_id))];
-        const { data: missionSubjects } = await supabase
-          .from("missions")
-          .select("id, subject_id, subjects(name)")
-          .in("id", missionIds);
-
-        // Agrupar por disciplina
-        const bySubject = new Map<string, { correct: number; total: number }>();
-        for (const session of sessions) {
-          const mission = missionSubjects?.find((m) => m.id === session.mission_id);
-          const subjectName =
-            (mission?.subjects as { name: string } | null)?.name ?? "Outros";
-          const existing = bySubject.get(subjectName) ?? { correct: 0, total: 0 };
-          bySubject.set(subjectName, {
-            correct: existing.correct + session.correct_answers,
-            total: existing.total + session.questions,
-          });
-        }
-
-        const intelRows: IntelRow[] = Array.from(bySubject.entries())
-          .map(([subject, { correct, total }]) => {
-            const value = total > 0 ? Math.round((correct / total) * 100) : 0;
-            return { subject, value, level: intelLevel(value) };
-          })
-          .sort((a, b) => a.value - b.value)
-          .slice(0, 5);
-
-        setIntel(intelRows);
       }
 
       // ── Missões concluídas e sequência ──────────────────────
@@ -308,12 +247,6 @@ function Base() {
     })();
   }, []);
 
-  const critical = intel.length > 0
-    ? intel[0]!
-    : null;
-
-  const liveIntel = intel.length > 0;
-
   return (
     <AppShell title="Base" code="C01 // BASE-01">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
@@ -347,38 +280,8 @@ function Base() {
           code="C01 // INTEL-01"
           title="Intel acadêmica"
           className="lg:col-span-9"
-          action={<Link to="/intel" className="label-ops hover:text-foreground">Abrir →</Link>}
         >
-          {liveIntel ? (
-            <>
-              <IntelBars items={intel} />
-              <div className="mt-6 grid gap-5 border-t border-border pt-5 md:grid-cols-2">
-                {critical && (
-                  <div className="flex gap-3 border-l-2 border-primary bg-primary/5 p-4">
-                    <AlertTriangle className="size-4 shrink-0 text-primary" />
-                    <div>
-                      <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
-                        Ponto crítico identificado
-                      </span>
-                      <p className="mt-1 text-sm text-muted-foreground">
-                        {critical.subject} apresenta atualmente sua menor taxa de aproveitamento.
-                      </p>
-                    </div>
-                  </div>
-                )}
-                {evolution.length > 0 && (
-                  <div>
-                    <span className="label-ops">Evolução · últimas {evolution.length} operações</span>
-                    <Sparkline values={evolution} />
-                  </div>
-                )}
-              </div>
-            </>
-          ) : (
-            <p className="py-8 text-center font-mono text-xs text-subtle">
-              {loading ? "Carregando intel…" : "Nenhuma sessão de estudo registrada ainda."}
-            </p>
-          )}
+          <IntelAcademica />
         </Panel>
 
         {/* Medalha */}
