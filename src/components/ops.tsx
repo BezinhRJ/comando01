@@ -135,13 +135,15 @@ export function DossierCard({ item, coverUrl, action, pending = false }: { item:
           <div><dt className="label-ops">Questões</dt><dd className="mt-1 font-mono">{item.questions}</dd></div>
           <div><dt className="label-ops">Duração</dt><dd className="mt-1 font-mono">{String(h).padStart(2, "0")}H{String(m).padStart(2, "0")}</dd></div>
         </dl>
-        <div className="mt-3 flex items-center justify-between text-xs">
-          <span className="flex items-center gap-2 font-mono uppercase tracking-wider">{done ? <><StatusDot tone="muted" />Concluída</> : <><StatusDot />Disponível</>}</span>
-          {done && <span className="font-mono"><b className="text-success">{item.accuracy}%</b> <span className="text-subtle">· #{item.position}</span></span>}
+        <div className="mt-auto pt-3">
+          <div className="flex items-center justify-between text-xs">
+            <span className="flex items-center gap-2 font-mono uppercase tracking-wider">{done ? <><StatusDot tone="muted" />Concluída</> : <><StatusDot />Disponível</>}</span>
+            {done && <span className="font-mono"><b className="text-success">{item.accuracy}%</b> <span className="text-subtle">· #{item.position}</span></span>}
+          </div>
+          <Link to="/simulados/$id" params={{ id: item.id }} className="mt-3 flex items-center justify-between border border-border px-4 py-3 font-mono text-[11px] uppercase tracking-widest transition-colors hover:border-primary hover:text-foreground">
+            {done ? "Ver debriefing" : "Abrir operação"}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+          </Link>
         </div>
-        <Link to="/simulados/$id" params={{ id: item.id }} className="mt-4 flex items-center justify-between border border-border px-4 py-3 font-mono text-[11px] uppercase tracking-widest transition-colors hover:border-primary hover:text-foreground">
-          {done ? "Ver debriefing" : "Abrir operação"}<ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
-        </Link>
       </div>
     </article>
   );
