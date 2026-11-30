@@ -120,7 +120,7 @@ export function DossierCard({ item, coverUrl, action, pending = false }: { item:
   const done = item.status === "done";
   return (
     <article className="ops-panel group flex flex-col">
-      <div className="flex items-center justify-between border-b border-border px-4 py-2.5"><span className="label-ops">C01 // {item.code}</span><span className="label-ops">{item.short}</span></div>
+      <div className="flex items-center justify-end border-b border-border px-4 py-2.5"><span className="label-ops">{item.short}</span></div>
       <div className="relative aspect-[16/10] overflow-hidden bg-secondary">
         {action}
         {!pending && <FadeImg src={coverUrl || opImages[item.image]} />}
